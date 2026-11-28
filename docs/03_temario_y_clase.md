@@ -70,7 +70,7 @@ El hilo conductor es: **capturar → calcular → resumir → relacionar → aut
 - Agregación condicional: `SUMAR.SI.CONJUNTO`, `CONTAR.SI.CONJUNTO`, `PROMEDIO.SI.CONJUNTO`, `MAX.SI.CONJUNTO`.
 - Texto: `TEXTO`, `CONCAT`, `UNIRCADENAS`, `IZQUIERDA`, `DERECHA`, `EXTRAE`, `LARGO`, `ESPACIOS`, `MAYUSC`, `MINUSC`, `NOMPROPIO`, `SUSTITUIR`. `DIVIDIRTEXTO`, `TEXTBEFORE` y `TEXTAFTER` solo si hay Microsoft 365.
 - Fechas: `HOY`, `AHORA`, `AÑO`, `MES`, `DIA`, `DIASEM`, `NUM.DE.SEMANA`, `FECHA`, `FIN.MES`.
-- Funciones dinámicas (tema opcional si hay Microsoft 365): `FILTRAR`, `UNICOS`, `ORDENAR`, `ORDENARPOR`, `SECUENCIA`. **No se usan en `10_Caja`**: la caja emplea `INDIRECTO` y nombres definidos para conservar compatibilidad.
+- Funciones dinámicas (tema opcional si hay Microsoft 365): `FILTRAR`, `UNICOS`, `ORDENAR`, `ORDENARPOR`, `SECUENCIA`. **No las usa el entregable**: la caja legacy usa `BUSCARV` y nombres definidos. El prototipo opcional sí depende de `FILTRAR`, `UNICOS` y `ANCHORARRAY`.
 - `IMPORTARDATOSDINAMICOS` para leer una tabla dinámica.
 - Parámetros en una hoja aparte.
 
@@ -83,30 +83,39 @@ El hilo conductor es: **capturar → calcular → resumir → relacionar → aut
   - `Mes = TEXTO(Fecha,"mmmm")`.
   - `DiaSemana = TEXTO(Fecha,"dddd")`.
   - `DescripcionCompleta = NombreProducto & " / " & Talla & " / " & Color`.
-- En la hoja `02_Parametros`, revisar `DescuentosTipoCliente` en `A11:B14` y las tablas maestras `Categorias`/`Generos`.
-- En la hoja `10_Caja`, revisar la captura en cascada en `R4:W8` y las líneas calculadas en `A9:P13`.
+- En la hoja oculta `02_Parametros`, revisar los descuentos en `A11:B14`.
+- En la hoja `10_Caja`, revisar el encabezado en `B4:C6`, la selección de productos en `E9:F13` y las líneas calculadas en `A9:P13`.
 - En una hoja de resumen, calcular ventas por categoría y por vendedor con `SUMAR.SI.CONJUNTO`.
 - En una hoja de informe, armar frases con `TEXTO` y `UNIRCADENAS`.
 
 **Fórmulas de referencia para la caja**
 
-Encabezado: igual que antes, con `B4`, `B5` y `B6` como listas de apoyo y `C4`, `C5`, `D5`, `C6` calculados con `BUSCARV`.
-
-Captura en `R4:W8` (ejemplo para la fila 4):
+Encabezado, filas 4 a 6:
 
 ```excel
-R4  Categoria:  lista =ListaCategorias
-S4  Genero:     =INDIRECTO("Gen_"&SUSTITUIR(SUSTITUIR($R4," ","_"),"ñ","n"))
-T4  Producto:   =INDIRECTO("Prod_"&SUSTITUIR(SUSTITUIR($R4," ","_"),"ñ","n")&"_"&SUSTITUIR(SUSTITUIR($S4," ","_"),"ñ","n"))
-U4  Talla:      =INDIRECTO("Talla_"&SUSTITUIR(SUSTITUIR($T4," ","_"),"ñ","n"))
-V4  Color:      =INDIRECTO("Color_"&SUSTITUIR(SUSTITUIR($T4," ","_"),"ñ","n")&"_"&SUSTITUIR(SUSTITUIR($U4," ","_"),"ñ","n"))
-W4  Cantidad:   entero de 1 a 10
-X4  IDProducto: =SI(O($T4="",$U4="",$V4=""),"",SI.ERROR(INDICE('03_Productos'!$A$2:$A$81,COINCIDIR($T4&"|"&$U4&"|"&$V4,'03_Productos'!$N$2:$N$81,0)),"")))
+B4  Vendedor:      lista =ListaVendedoresNombres
+C4  IDVendedor:    =INDICE('05_Vendedores'!$A$2:$A$7,COINCIDIR(B4,'05_Vendedores'!$B$2:$B$7,0))
+B5  Cliente:       lista =ListaClientesNombres
+C5  IDCliente:     =INDICE('04_Clientes'!$A$2:$A$62,COINCIDIR(B5,'04_Clientes'!$B$2:$B$62,0))
+D5  TipoCliente:   =INDICE('04_Clientes'!$C$2:$C$62,COINCIDIR(B5,'04_Clientes'!$B$2:$B$62,0))
+B6  Método:        lista =ListaMetodosNombres
+C6  IDMetodoPago:  =INDICE('06_MetodosPago'!$A$2:$A$4,COINCIDIR(B6,'06_MetodosPago'!$B$2:$B$4,0))
 ```
 
-Líneas del ticket, filas 9 a 13: `E`, `F`, `N`, `O` y `P` reflejan `X`, `W`, `T`, `U` y `V` de la captura. `G`, `H`, `I`, `K`, `L` y `M` se calculan con `BUSCARV` sobre `03_Productos!$A$2:$N$81` y `02_Parametros!$A$11:$B$14`. Total del ticket: `=SUMA(I9:I13)`.
+Captura y líneas, filas 9 a 13:
 
-Nota: la caja evita `BUSCARX`, `FILTRAR` y `UNICOS` para funcionar en versiones anteriores; `BUSCARV` e `INDICE` + `COINCIDIR` son suficientes.
+```excel
+E9:E13  IDProducto:     lista =ListaProductosIDs
+F9:F13  Cantidad:       entero de 0 a 10
+G9      PrecioUnitario: =BUSCARV(E9,'03_Productos'!$A$2:$K$81,10,FALSO)
+H9      Descuento:      =BUSCARV(D5,'02_Parametros'!$A$11:$B$14,2,FALSO)
+I9      Importe:        =F9*G9*(1-H9)
+N9      Producto:       =BUSCARV(E9,'03_Productos'!$A$2:$K$81,2,FALSO)
+```
+
+Totales: `I15=SUMA(I9:I13)`, `L15=SUMA(L9:L13)` y `N15=SUMA(M9:M13)`.
+
+Nota: el entregable evita `BUSCARX`, `FILTRAR` y `UNICOS` para funcionar en versiones anteriores. El prototipo opcional sí los usa y requiere Microsoft 365/Excel 2021.
 
 **Reto**
 
@@ -119,8 +128,8 @@ Nota: la caja evita `BUSCARX`, `FILTRAR` y `UNICOS` para funcionar en versiones 
 
 **Checkpoint**
 
-- Al cambiar la selección en `R4:W8`, se actualizan el ID en `X` y las líneas en `A9:P13`.
-- Al cambiar el tipo de cliente, se actualiza el descuento.
+- Al cambiar `E9:F13`, se actualizan precio, importe, nombre, talla y color en `A9:P13`.
+- Al cambiar el cliente en `B5`, se actualiza `D5` y el descuento de todas las líneas.
 
 ---
 
@@ -296,21 +305,20 @@ En la hoja `13_Dashboard`, armar:
 
 ### Bloque 5. Caja sin macros y cierre (15 % del tiempo)
 
-**Objetivo:** capturar un ticket con listas dependientes y cerrar el proyecto con una demostración. No hay VBA, botones ni `.xlsm`.
+**Objetivo:** capturar un ticket con las listas de catálogo y cerrar el proyecto con una demostración. No hay VBA ni `.xlsm`; el `.xlsx` conserva botones legacy sin código ejecutable.
 
 **Conceptos**
 
-- Tablas maestras `Categorias` y `Generos` en `02_Parametros`.
-- Llaves foráneas `IDCategoria` e `IDGenero` en `Productos`.
-- Nombres definidos directos y `INDIRECTO` para listas dependientes.
-- `BUSCARV`, `INDICE` + `COINCIDIR` y validaciones de tabla.
+- Catálogos canónicos en CSV; en el libro, `Categoria` y `Genero` son texto en `03_Productos`.
+- Cuatro nombres definidos: clientes, métodos, productos y vendedores.
+- `BUSCARV`, `INDICE` + `COINCIDIR` y validaciones de lista.
 - Pegado especial → Valores y Datos → Actualizar todo.
 
 **Actividad en el proyecto**
 
-- Revisar que `Categorias` y `Generos` sean tablas, no texto dentro de `Productos`.
-- Capturar en `R4:W8`: categoría → género → producto → talla → color → cantidad.
-- Comprobar que `X4:X8` devuelve el `IDProducto` correcto y que `A9:P13` se llena solo.
+- Revisar que `03_Productos` tenga 80 SKU en columnas `A:K`.
+- Elegir productos en `E9:E13` y cantidades en `F9:F13`.
+- Comprobar que `A9:P13` se calcula solo y que `I15` muestra el total.
 - Copiar `A9:P13`, pegar como valores al final de `08_Ventas` y actualizar el tablero.
 
 **Entregable**
@@ -329,20 +337,19 @@ En la hoja `13_Dashboard`, armar:
 
 **Se puede hacer sin macros**
 
-- Usar tablas maestras y llaves foráneas para dar de alta productos.
-- Crear listas dependientes con nombres definidos e `INDIRECTO`.
-- Calcular `IDProducto`, precio, descuento e importe con fórmulas.
+- Usar catálogos limpios y validaciones de lista.
+- Elegir vendedor, cliente, método y producto desde nombres definidos.
+- Calcular precio, descuento, importe, costo y utilidad con `BUSCARV`.
 - Copiar las cinco líneas calculadas y pegarlas como valores.
 - Actualizar todo con el comando de Datos.
 
 **No se puede hacer sin macros**
 
-- Limpiar automáticamente producto, talla y color cuando cambia la categoría.
 - Escribir nuevas filas en `08_Ventas` con un botón.
-- Insertar un número variable de filas según las líneas del ticket.
+- Insertar un número variable de líneas según el ticket.
 - Mostrar mensajes personalizados de error.
 
-**Decisión del curso:** la caja de práctica tiene **cinco líneas fijas**. Las líneas vacías se ignoran en el análisis. Si se quisiera un botón que escriba filas o que limpie la captura, se necesitaría VBA; queda fuera del entregable y se menciona solo como extensión posterior.
+**Decisión del curso:** la caja de práctica tiene **cinco líneas fijas**. El prototipo opcional muestra una cascada con `FILTRAR`/`UNICOS` y un botón con `agregarProducto`, pero no se incorporó al entregable porque aún debe alinear tabla, totales y macros.
 
 ### 3.2 Mapa de la hoja `10_Caja`
 
@@ -352,37 +359,35 @@ Encabezado:
 |---|---|
 | `B2` | Folio |
 | `B3` | Fecha |
-| `B4` / `C4` | Vendedor / IDVendedor |
-| `B5` / `C5` / `D5` | Cliente / IDCliente / TipoCliente |
-| `B6` / `C6` | Método de pago / IDMetodoPago |
+| `B4` / `C4` | Vendedor / `IDVendedor` |
+| `B5` / `C5` / `D5` | Cliente / `IDCliente` / `TipoCliente` |
+| `B6` / `C6` | Método de pago / `IDMetodoPago` |
 
-Captura, filas 4 a 8:
+Captura, filas 9 a 13:
 
 | Columna | Contenido | Origen |
 |---|---|---|
-| R | `Categoria` | `ListaCategorias` |
-| S | `Genero` | `Gen_Categoria` con `INDIRECTO` |
-| T | `NombreProducto` | `Prod_Categoria_Genero` con `INDIRECTO` |
-| U | `Talla` | `Talla_NombreProducto` con `INDIRECTO` |
-| V | `Color` | `Color_NombreProducto_Talla` con `INDIRECTO` |
-| W | `Cantidad` | Entero de 1 a 10 |
-| X | `IDProducto` | `INDICE` + `COINCIDIR` sobre `Productos[Clave]` |
-| Y | `Importe` | Cantidad × precio × (1 − descuento) |
+| E | `IDProducto` | `ListaProductosIDs` |
+| F | `Cantidad` | Entero de 0 a 10 |
+| G | `PrecioUnitario` | `BUSCARV` sobre `03_Productos!$A$2:$K$81` |
+| H | `Descuento` | `BUSCARV` sobre `02_Parametros!$A$11:$B$14` |
+| I | `Importe` | Cantidad × precio × (1 − descuento) |
+| J | `IDMetodoPago` | `=$C$6` |
+| K | `CostoUnitario` | `BUSCARV` sobre `03_Productos!$A$2:$K$81` |
+| L:M | `CostoTotal`, `Utilidad` | Cálculo |
+| N:P | `Producto`, `Talla`, `Color` | `BUSCARV` sobre `03_Productos!$A$2:$K$81` |
 
-Líneas calculadas, filas 9 a 13, columnas `A:P`. Las columnas `A:K` siguen el orden de la tabla `Ventas`; `L:M` son apoyo visual y `N:P` muestran nombre, talla y color.
+Totales: `I15=SUMA(I9:I13)`, `L15=SUMA(L9:L13)` y `N15=SUMA(M9:M13)`.
 
-Total del ticket: `I15`, con `=SUMA(I9:I13)`.
-
-La tabla `Ventas` del curso no incluye `Hora`. Si quieres analizar horas pico, agrega `Hora` después de `Fecha`, agrega la columna en la captura y ajusta las fórmulas de `A9:P13`.
+La tabla `Ventas` del curso no incluye `Hora`. Si quieres analizar horas pico, agrega `Hora` después de `Fecha` y ajusta las fórmulas de `A9:P13`.
 
 ### 3.3 Revisar las listas dependientes
 
-1. En `R4` elige una categoría, por ejemplo `Playeras`.
-2. En `S4` comproba que el género ofrecido corresponda, por ejemplo `Unisex`.
-3. En `T4` elige `Playera básica cuello redondo`.
-4. En `U4` elige `S` y en `V4` elige `Negro`.
-5. Escribe `1` en `W4` y confirma que `X4` devuelve `P0001`.
-6. Repite en las filas 5 a 8 y revisa que `A9:P13` cambie sola.
+1. En `B4`, `B5` y `B6` elige vendedor, cliente y método de pago.
+2. Confirma que `C4:C6` y `D5` muestran los IDs y el tipo de cliente.
+3. En `E9:E13` elige productos, por ejemplo `P0001`, `P0017` y `P0061`.
+4. Escribe cantidades en `F9:F13`.
+5. Revisa que `G9:P13` y `I15` se calculen solos.
 
 ### 3.4 Pasar las líneas a `Ventas`
 
@@ -409,8 +414,8 @@ La tabla `Ventas` del curso no incluye `Hora`. Si quieres analizar horas pico, a
 ### 3.7 Compatibilidad
 
 - El libro es `.xlsx`; no pide habilitar macros.
-- Las listas usan nombres definidos e `INDIRECTO`, no `OFFSET`.
-- La caja no usa `FILTRAR` ni `UNICOS`; esas funciones pueden enseñarse como tema opcional de Microsoft 365.
+- Las listas usan cuatro nombres definidos y `BUSCARV`, no `INDIRECTO` ni `OFFSET`.
+- La caja entregable no usa `FILTRAR` ni `UNICOS`; esas funciones quedan para el prototipo opcional de Microsoft 365.
 
 ### 3.8 Lo que no se evalúa
 
@@ -434,7 +439,7 @@ La tabla `Ventas` del curso no incluye `Hora`. Si quieres analizar horas pico, a
 | 5 | 2 | Gráficas, segmentaciones y límites | Segmentaciones y escala de tiempo | Análisis interactivo |
 | 6 | 3 | Modelo y relaciones | Cargar tablas, relaciones, calendario | Modelo relacionado |
 | 7 | 3 | Medidas y comparación | Siete medidas y tabla desde el modelo | Modelo con medidas |
-| 8 | 4 y 5 | Dashboard y cierre | Tablero, caja con listas dependientes, demostración | Libro final `.xlsx` sin macros |
+| 8 | 4 y 5 | Dashboard y cierre | Tablero, caja legacy, demostración | Libro final `.xlsx` sin macros |
 
 ### 4.2 Ruta corta: 6 sesiones de 3 horas (18 horas)
 
@@ -445,7 +450,7 @@ La tabla `Ventas` del curso no incluye `Hora`. Si quieres analizar horas pico, a
 | 3 | 2 | Tablas dinámicas y gráficas |
 | 4 | 2 y 3 | Segmentaciones y modelo |
 | 5 | 3 | Medidas esenciales |
-| 6 | 4 y 5 | Dashboard y caja sin macros |
+| 6 | 4 y 5 | Dashboard y caja legacy |
 
 Se recortan las funciones dinámicas, la inteligencia de tiempo, la exportación a PDF y el análisis por hora.
 
@@ -479,7 +484,7 @@ Agrega:
 | Tablas dinámicas | 15 % | Cuatro tablas con gráficas y segmentaciones | Menos de tres tablas | Cuatro tablas | Cuatro tablas bien diseñadas y conectadas |
 | Power Pivot | 20 % | Modelo, relaciones, calendario y medidas | Faltan relaciones o medidas | Modelo funcionando | Modelo completo y explicado |
 | Dashboard | 15 % | Una pantalla, indicadores, filtros, diseño | Dashboard incompleto | Dashboard funcional | Dashboard claro y bien diseñado |
-| Caja sin macros | 10 % | `R4:W8` con listas dependientes y `A9:P13` calculadas | Listas vacías o líneas estáticas | Caja funcional | Caja limpia, compatible y bien explicada |
+| Caja legacy | 10 % | `E9:F13` con listas de producto y `A9:P13` calculadas | Listas vacías o líneas estáticas | Caja funcional | Caja limpia, compatible y bien explicada |
 | Presentación | 5 % | Explica el flujo y los resultados | No explica | Explica lo básico | Explica con claridad y defiende decisiones |
 
 ---
@@ -489,7 +494,7 @@ Agrega:
 ### 6.1 Antes del curso
 
 - Confirmar la versión de Excel y si tiene Power Pivot.
-- Confirmar que la caja solo necesita `INDIRECTO` y nombres definidos; `FILTRAR` y `UNICOS` son tema opcional de Microsoft 365.
+- Confirmar que la caja legacy solo necesita cuatro nombres definidos y `BUSCARV`; `FILTRAR` y `UNICOS` son tema opcional del prototipo.
 - Probar las listas dependientes en el mismo tipo de equipo del laboratorio.
 - Generar los datos y pasar el control de calidad.
 - Preparar los cinco archivos de rescate.
@@ -497,7 +502,7 @@ Agrega:
 - Imprimir o compartir el diccionario de datos.
 - Preparar la rúbrica y los ejercicios.
 - Tener una copia de los archivos en USB y en la nube.
-- Confirmar que los nombres definidos de `02_Parametros` viajan en el archivo entregable.
+- Confirmar que los cuatro nombres definidos viajan en el archivo entregable.
 - Revisar la resolución del proyector.
 - Preparar tickets de ejemplo para la demostración.
 
@@ -524,7 +529,7 @@ Agrega:
 
 **Se puede recortar**
 
-- Funciones dinámicas (`FILTRAR`, `UNICOS`, `ORDENAR`); son tema opcional y no intervienen en la caja.
+- Funciones dinámicas (`FILTRAR`, `UNICOS`, `ORDENAR`); son tema opcional y no intervienen en el entregable.
 - Inteligencia de tiempo (`DATEADD`, `TOTALYTD`).
 - Exportación a PDF.
 - Análisis por hora.
@@ -537,7 +542,7 @@ Agrega:
 - Medida de tickets (`DISTINCTCOUNT`).
 - Tabla de calendario.
 - Dashboard con segmentaciones.
-- Caja sin macros (`R4:W8` + `A9:P13`).
+- Caja legacy (`E9:F13` + `A9:P13`).
 - Demostración final.
 
 Si se recorta lo primero, el hilo del curso se mantiene. Si se recorta lo segundo, el proyecto deja de ser un punto de venta integrado y vuelve a ser un conjunto de temas sueltos.
@@ -555,7 +560,7 @@ Si se recorta lo primero, el hilo del curso se mantiene. Si se recorta lo segund
 7. Ejecutar Datos → Actualizar todo.
 8. Volver al dashboard y mostrar cómo cambió.
 9. Abrir `12_Modelo` y mostrar el diagrama de relaciones documentado.
-10. Mostrar las listas dependientes y explicar que usan `INDIRECTO` y nombres definidos, sin macros.
+10. Mostrar las listas de encapsulado, cliente, método y producto; explicar que usan cuatro nombres definidos y `BUSCARV`.
 11. Cerrar con el hilo conductor: capturar → calcular → resumir → relacionar → automatizar → presentar.
 12. Preguntar: "¿Qué otra pregunta del negocio podríamos responder con lo que construimos?".
 
@@ -575,8 +580,8 @@ Porque es una tabla para analizar, no para capturar. La repetición es deliberad
 **¿Por qué no hay inventario?**
 Porque el curso se enfoca en ventas y análisis. El inventario se explica como módulo opcional en el modelo lógico. Si se incluye, el proyecto se vuelve más largo y se aleja de los temas del diplomado.
 
-**¿Por qué la caja no usa macros?**
-Porque `R4:W8` y `A9:P13` resuelven el flujo con tablas, nombres definidos y fórmulas. El objetivo es que el archivo sea `.xlsx`, compatible y fácil de explicar; VBA queda como extensión posterior.
+**¿Por qué la caja no usa macros en el entregable?**
+Porque `E9:F13` y `A9:P13` resuelven el flujo con cuatro nombres definidos y fórmulas. El objetivo es que el archivo sea `.xlsx`, compatible y fácil de explicar; el prototipo con VBA se muestra solo como extensión opcional.
 
 **¿Qué hago si un equipo no tiene Power Pivot?**
 Puede trabajar con tablas dinámicas normales y compartir el modelo con un compañero. Se le sugiere Power BI como siguiente paso. No se debe frenar la clase por un equipo.
@@ -585,7 +590,7 @@ Puede trabajar con tablas dinámicas normales y compartir el modelo con un compa
 Usar `BUSCARV` o `INDICE` + `COINCIDIR`. La lógica es la misma y el ejercicio se adapta.
 
 **¿Cómo actualizo el dashboard?**
-Datos → Actualizar todo; no hay botón. Si hay conexiones externas, revisar que la ruta esté disponible.
+En el entregable, Datos → Actualizar todo; no hay botón. En el prototipo existe `ActualizarTablero`, pero su módulo aún debe incorporarse al `.xlsm`. Si hay conexiones externas, revisar que la ruta esté disponible.
 
 **¿Se puede usar una sola hoja para todo?**
 Se puede, pero es más difícil de mantener y de explicar. La separación por capas es parte de la enseñanza.

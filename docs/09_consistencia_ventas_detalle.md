@@ -38,7 +38,7 @@ Los números del paquete confirman este grano: hay **3,000 líneas** y **1,200 t
 | Llave de línea | `IDVenta` en `Ventas` más `IDVenta + IDProducto` en `DetalleVentas` | `IDVenta + IDProducto` (o `IDVenta + fila` en el libro) |
 | Estado en el paquete | Explicación teórica; no está implementado | Implementado; es el que usan las dinámicas y el modelo |
 
-En 3NF la separación tiene sentido: `Ventas` guarda folio, fecha, cliente, vendedor, método de pago y total; `DetalleVentas` guarda producto, cantidad, precio, descuento e importe de cada línea. En estrella esa separación se deshace de manera deliberada: `Ventas` ya es la tabla de hechos a nivel línea y las dimensiones (`Productos`, `Clientes`, `Vendedores`, `MetodosPago`, `Calendario`) rodean esa tabla, con `Categorias` y `Generos` como tablas maestras en `02_Parametros`. Por eso **no hace falta una tabla de detalle separada**.
+En 3NF la separación tiene sentido: `Ventas` guarda folio, fecha, cliente, vendedor, método de pago y total; `DetalleVentas` guarda producto, cantidad, precio, descuento e importe de cada línea. En estrella esa separación se deshace de manera deliberada: `Ventas` ya es la tabla de hechos a nivel línea y las dimensiones (`Productos`, `Clientes`, `Vendedores`, `MetodosPago`, `Calendario`) rodean esa tabla, con `Categoria` y `Genero` como texto en `03_Productos`. Por eso **no hace falta una tabla de detalle separada**.
 
 La regla de clase se mantiene: **se explica el modelo normalizado, se implementa el modelo en estrella**. Confundir ambos es normal la primera vez; el error sería buscar en el libro una tabla que solo existe en el dibujo de referencia.
 

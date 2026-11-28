@@ -22,9 +22,9 @@ Estas son las cabeceras exactas, en orden, de los ocho CSV limpios del paquete e
 | `datos/productos.csv` | `IDProducto`, `NombreProducto`, `IDCategoria`, `IDGenero`, `Talla`, `OrdenTalla`, `Color`, `Marca`, `PrecioCosto`, `PrecioVenta`, `Activo` |
 | `datos/ventas.csv` | `IDVenta`, `Fecha`, `IDCliente`, `IDVendedor`, `IDMetodoPago`, `IDProducto`, `Cantidad`, `PrecioUnitario`, `Descuento`, `Importe`, `CostoUnitario`, `NombreProducto`, `Categoria`, `NombreVendedor`, `Mes` |
 
-`modelo_relacional_visual.svg` es un diseño 3NF de referencia para explicar entidades, llaves y normalización; no describe los archivos que se entregan. El entregable usa el modelo estrella: `Ventas` como tabla de hechos y `Clientes`, `Vendedores`, `MetodosPago`, `Productos` y `Calendario` como dimensiones. Además, `Categorias` y `Generos` existen como tablas maestras en `02_Parametros`.
+`modelo_relacional_visual.svg` es un diseño 3NF de referencia para explicar entidades, llaves y normalización; no describe los archivos que se entregan. El entregable usa el modelo estrella: `Ventas` como tabla de hechos y `Clientes`, `Vendedores`, `MetodosPago`, `Productos` y `Calendario` como dimensiones. `categorias.csv` y `generos.csv` son apoyo; en el libro legacy `Categoria` y `Genero` son texto en `03_Productos!C:D`.
 
-No existe `datos/variantes.csv` en el paquete limpio. El SKU vive en `Productos`, con `Talla`, `Color`, `PrecioCosto` y `PrecioVenta`, y con `IDCategoria`/`IDGenero` como llaves foráneas. En el libro, `Productos` calcula `Categoria`, `Genero` y `Clave` con `BUSCARV`. Las variantes aparecen solo en el modelo 3NF de referencia y en `datos_sucios/`, archivos que se dejan sucios a propósito como ejercicio de limpieza.
+No existe `datos/variantes.csv` en el paquete limpio. El SKU vive en `Productos`, con `Talla`, `Color`, `PrecioCosto` y `PrecioVenta`, y con `IDCategoria`/`IDGenero` como llaves foráneas en el CSV. El libro legacy no incluye `Clave`: la combinación `NombreProducto|Talla|Color` identifica el SKU en los CSV. Las variantes aparecen solo en el modelo 3NF de referencia y en `datos_sucios/`, archivos que se dejan sucios a propósito como ejercicio de limpieza.
 
 ---
 
@@ -398,10 +398,10 @@ Nota: `CostoTotal`, `Utilidad` y `Margen` se calculan como medidas, no como colu
 | `PrecioCosto` | Moneda | | Costo actual |
 | `PrecioVenta` | Moneda | | Precio actual de lista |
 | `Activo` | Texto | | Sí/No |
-| `Categoria`, `Genero` | Texto | Calculadas | `BUSCARV` sobre `Categorias` y `Generos` en el libro |
-| `Clave` | Texto | Calculada | `NombreProducto|Talla|Color`, para el SKU exacto |
+| `Categoria`, `Genero` | Texto | En CSV: FK; en libro legacy: columnas C y D | Valores canónicos de `categorias.csv` y `generos.csv` |
+| `Clave` | Texto | Solo referencia histórica | `NombreProducto|Talla|Color`; no aparece en el entregable legacy |
 
-En el modelo analítico, `Productos` está al nivel SKU. En el modelo lógico de referencia, esa tabla se llama `VariantesProducto`. Es la misma información con los atributos del producto, la talla, el color y la categoría juntos. En el paquete limpio no hay `datos/variantes.csv`: `Productos` trae `Talla`, `Color`, `PrecioCosto`, `PrecioVenta`, `IDCategoria` e `IDGenero`; `Categoria`, `Genero` y `Clave` se calculan solo en el libro.
+En el modelo analítico, `Productos` está al nivel SKU. En el modelo lógico de referencia, esa tabla se llama `VariantesProducto`. Es la misma información con los atributos del producto, la talla, el color y la categoría juntos. En el paquete limpio no hay `datos/variantes.csv`: `Productos` trae `Talla`, `Color`, `PrecioCosto`, `PrecioVenta`, `IDCategoria` e `IDGenero`; el libro legacy escribe `Categoria` y `Genero` como texto y no incluye `Clave`.
 
 **`Clientes` (dimensión)**
 
@@ -462,13 +462,13 @@ Todas son uno a muchos, con el filtro desde la dimensión hacia los hechos:
 | `Ventas[IDProducto]` | `Productos[IDProducto]` |
 | `Ventas[IDMetodoPago]` | `MetodosPago[IDMetodoPago]` |
 
-**Estado implementado:** `Productos` guarda `IDCategoria` e `IDGenero` como llaves foráneas; `Categorias` y `Generos` son tablas maestras en `02_Parametros`. En el entregable, `Categoria` y `Genero` dentro de `Productos` son columnas calculadas para lectura, no texto capturado a mano. La relación encadenada en Power Pivot se menciona solo como extensión opcional.
+**Estado implementado:** `productos.csv` guarda `IDCategoria` e `IDGenero` como llaves foráneas; `categorias.csv` y `generos.csv` son archivos de apoyo. En el entregable, `03_Productos!C:D` guarda `Categoria` y `Genero` como texto, sin columna `Clave`. La relación encadenada en Power Pivot se menciona solo como extensión opcional.
 
 ### 4.4 Mapeo del modelo lógico al modelo analítico
 
 | Modelo lógico | Modelo analítico | Transformación |
 |---|---|---|
-| `Productos` + `VariantesProducto` + `Categorias` + `Generos` + `Tallas` + `Colores` + `Marcas` | `Productos` | Se desnormaliza a una fila por SKU; `Categorias` y `Generos` quedan como maestras en `02_Parametros` |
+| `Productos` + `VariantesProducto` + `Categorias` + `Generos` + `Tallas` + `Colores` + `Marcas` | `Productos` | Se desnormaliza a una fila por SKU; `Categoria` y `Genero` quedan como texto en `03_Productos` |
 | `Clientes` + `TiposCliente` | `Clientes` | `TipoCliente` queda como atributo |
 | `Vendedores` | `Vendedores` | Directo |
 | `MetodosPago` | `MetodosPago` | Directo |

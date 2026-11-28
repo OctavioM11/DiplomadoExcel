@@ -15,7 +15,7 @@
 - **Separa argumentos con coma** en las fórmulas (Excel en español de México). Ejemplo: `=SI(A2>10,1,0)`.
 - **Los nombres de función van sin traducir.** En este curso se usan: `ESPACIOS`, `MAYUSC`, `MINUSC`, `NOMPROPIO`, `SUSTITUIR`, `BUSCARV`/`BUSCARX`, `SI`, `SI.ERROR`, `CONTAR.SI`, `SUMAR.SI.CONJUNTO`, `DIASEM`, `TEXTO`, `UNIRCADENAS`.
 - **Antes de avanzar**, revisa el criterio "Listo cuando...". Si no se cumple, no pases al siguiente bloque.
-- **La caja usa `INDIRECTO` y nombres definidos**, sin `FILTRAR` ni `UNICOS`. Si tu Excel no tiene `BUSCARX`, usa `BUSCARV` o `INDICE` + `COINCIDIR`. La lógica es la misma.
+- **La caja usa cuatro nombres definidos y `BUSCARV`**, sin `FILTRAR` ni `UNICOS`. Si tu Excel no tiene `BUSCARX`, usa `BUSCARV` o `INDICE` + `COINCIDIR`. La lógica es la misma.
 
 ---
 
@@ -75,13 +75,13 @@
 
 **Manos a la obra:**
 1. En `10_Caja`, confirma que `B4`, `B5` y `B6` usan las listas de Vendedor, Cliente y Método de pago.
-2. En `R4:R8`, elige una categoría de `ListaCategorias`.
-3. En `S4:S8`, `T4:T8`, `U4:U8` y `V4:V8`, comprueba que género, producto, talla y color dependen de la selección anterior mediante `INDIRECTO`.
-4. Escribe una categoría inventada en una celda libre y verifica que la lista no ofrece géneros; después restaura el valor.
+2. Confirma que `C4`, `C5` y `C6` muestran los IDs correspondientes y que `D5` muestra el tipo de cliente.
+3. En `E9:E13`, comprueba que la lista ofrece solo IDs de `03_Productos`.
+4. Escribe un ID inventado en una celda libre y verifica que la lista no lo acepta; después restaura el valor.
 
-**Entregable:** caja con las tres listas del encabezado y la cascada de cinco pasos en `R4:W8`.
+**Entregable:** caja con las tres listas del encabezado y la lista de productos en `E9:E13`.
 
-**Listo cuando:** no se puede capturar un vendedor que no esté en el catálogo y la cascada ofrece solo productos válidos.
+**Listo cuando:** no se puede capturar un vendedor, cliente, método ni producto que no esté en el catálogo.
 
 ---
 
@@ -383,8 +383,8 @@
 
 **Manos a la obra:**
 1. Abre `Tienda de ropa (en desarrollo).xlsx`; no hay que habilitar macros.
-2. Captura un ticket de dos líneas en `R4:W8`: categoría → género → producto → talla → color → cantidad.
-3. Confirma que `X4:X5` muestran los ID y que `A9:P13` se llenan solos.
+2. Captura un ticket de dos líneas: elige productos en `E9:E10` y cantidades en `F9:F10`.
+3. Confirma que `G9:P10` se calculan solos y que `I15` muestra el total.
 4. Copia las dos líneas calculadas y pégalas como valores en `08_Ventas`; ejecuta Datos → Actualizar todo.
 
 **Entregable:** libro `.xlsx` con la caja funcionando y el tablero actualizado.
@@ -397,14 +397,14 @@
 **Objetivo:** conocer los límites de las listas sin VBA.
 
 **Manos a la obra:**
-1. Cambia la categoría en `R4` dejando producto, talla y color anteriores; observa que no se limpian solos.
-2. Renombra un nombre definido `Gen_Playeras` en el Administrador de nombres y prueba la lista; restaura el nombre.
+1. Cambia el cliente en `B5` y observa cómo cambian `C5`, `D5` y el descuento de todas las líneas.
+2. Renombra `ListaProductosIDs` en el Administrador de nombres y prueba la lista; restaura el nombre.
 3. Anota qué falló y por qué.
 4. Escribe tres límites de una caja sin macros y cómo se compensan en este proyecto.
 
 **Entregable:** ficha de límites y propuestas.
 
-**Listo cuando:** puedes explicar por qué la caja usa cinco líneas fijas y por qué necesita nombres definidos estables.
+**Listo cuando:** puedes explicar por qué la caja usa cinco líneas fijas y por qué necesita cuatro nombres definidos estables.
 
 ---
 
@@ -475,5 +475,5 @@ La evaluación sigue la rúbrica del curso:
 - El libro no tiene `#N/A` ni celdas vacías en las llaves.
 - Las tablas dinámicas se actualizan sin errores.
 - El dashboard cabe en una pantalla.
-- Las listas de `10_Caja` funcionan sin macros y `X4:X8` devuelve IDs válidos.
+- Las listas de `10_Caja` funcionan sin macros y `E9:E13` devuelve IDs válidos.
 - El informe explica los resultados con tus propias palabras.

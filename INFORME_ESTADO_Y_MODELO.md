@@ -8,7 +8,8 @@
 ## Estado final del paquete
 
 - El contrato canónico está en `docs\01_modelo_relacional.md` y en los propios CSV entregables.
-- `tools\build_tienda.py` regenera los ocho CSV y `Tienda de ropa (en desarrollo).xlsx`. `tools\build_caja_xlsm.py` y `Tienda de ropa (con formulario).xlsm` quedaron retirados; no se entregan. El `Tienda_Ropa_Propuesta.xlsm` original ya no está en la carpeta.
+- `tools\build_tienda.py` regenera los ocho CSV y `Tienda de ropa (en desarrollo).xlsx`, con la caja legacy. `tools\modPOS.bas` conserva las macros fuente para convertir a `.xlsm`.
+- El prototipo con formulario dinámico está en `Nueva carpeta\Tienda de ropa (en desarrollo) legacy.xlsm`; no está versionado ni es entregable. `Tienda_Ropa_Propuesta.xlsm` ya no está en la carpeta.
 - Archivos limpios: `datos\categorias.csv` (6), `datos\generos.csv` (5), `datos\clientes.csv` (61), `datos\vendedores.csv` (6), `datos\metodospago.csv` (3), `datos\calendario.csv` (365), `datos\productos.csv` (80 SKU) y `datos\ventas.csv` (3,000 líneas / 1,200 tickets). UTF-8 con BOM, separador de argumentos coma, funciones en español México.
 - No existe `datos\variantes.csv`; Talla y Color viven en `productos.csv` junto con `PrecioCosto` y `PrecioVenta`. Categoría y Género viven en sus propios CSV y se referencian con `IDCategoria` e `IDGenero`.
 - `datos_sucios` se deja sucio a propósito como ejercicio de limpieza.
@@ -26,23 +27,23 @@ Los archivos tienen roles distintos:
 |---|---|
 | `DIPLOMADI.xlsx` | El “antes”: borrador con 3 clientes, 4 productos, 5 líneas y errores. Material didáctico, no base. |
 | `Tienda_Ropa_Propuesta.xlsx` / `.xlsm` | El “después”: libro maestro del instructor, ya armado con datos, análisis y tablero. |
-| `Tienda de ropa (en desarrollo).xlsx` | Libro regenerado desde los ocho CSV limpios: 16 hojas, tablas maestras `Categorias`/`Generos` en `02_Parametros`, caja sin VBA en `10_Caja`; reemplaza el avance parcial. |
-| `Tienda de ropa (con formulario).xlsm` | Retirado: no se genera ni se entrega. Su caja equivalente vive en el `.xlsx` sin macros ni botones. |
+| `Tienda de ropa (en desarrollo).xlsx` | Libro regenerado desde los ocho CSV limpios: 16 hojas, catálogos canónicos, cuatro nombres definidos y caja legacy en `10_Caja`; reemplaza el avance parcial. |
+| `Nueva carpeta\Tienda de ropa (en desarrollo) legacy.xlsm` | Prototipo no versionado con formulario `G3:J7`, tabla `datosCaja`, listas `UNICOS`/`FILTRAR` y macro grabada `agregarProducto`. No es entregable. |
 | `docs/00` a `docs/09` | Diagnóstico, modelo, datos, temario, limpieza, actividades y guías de caja, reemplazo y consistencia. |
 
 ---
 
 ## 2. Lo que ya está hecho
 
-**Documentación:** diagnóstico completo (`docs/00_diagnostico.md`), modelo lógico + estrella con diccionario, relaciones y DAX (`docs/01_modelo_relacional.md`), volúmenes y reglas de datos (`docs/02_datos_y_archivos.md`), temario con caja sin macros (`docs/03_temario_y_clase.md`), práctica de limpieza y actividades para alumnos.
+**Documentación:** diagnóstico completo (`docs/00_diagnostico.md`), modelo lógico + estrella con diccionario, relaciones y DAX (`docs/01_modelo_relacional.md`), volúmenes y reglas de datos (`docs/02_datos_y_archivos.md`), temario con caja legacy (`docs/03_temario_y_clase.md`), práctica de limpieza y actividades para alumnos.
 
 **Datos fuente:** `datos\*.csv` (categorias, generos, clientes, productos, vendedores, metodospago, calendario, ventas) y `datos_sucios\*.csv` para la práctica de limpieza. Ya no existe `datos\variantes.csv` en datos limpios; Talla y Color están en `productos.csv`, pero Categoría y Género ya **no** son texto en ese archivo.
 
 **Libro propuesto original (`Tienda_Ropa_Propuesta.xlsm`, ya no presente en la carpeta):** 17 hojas, 19 tablas, 80 SKU, 61 clientes, 365 días de calendario, **3,000 líneas de venta / 1,200 tickets**, ~21,000 fórmulas en `09_Calculos`, 5 resúmenes con gráficas en `11_Analisis`, 4 gráficas en `13_Dashboard`, 4 tablas dinámicas + segmentación en `12_Modelo`, 5 validaciones en caja, `vbaProject.bin` con `NuevoTicket`, `CobrarTicket`, `ActualizarTablero` y `ExportarTablero`, y hoja oculta de datos sucios. Es contexto histórico, no entregable.
 
-**Libro `Tienda de ropa (en desarrollo).xlsx`:** 16 hojas, generado por `tools\build_tienda.py` desde los ocho CSV limpios; tabla `Ventas` con 3,000 líneas / 1,200 tickets, `Calculos`, catálogos canónicos, tablas `Categorias`/`Generos` en `02_Parametros`, `Productos` con `IDCategoria`, `IDGenero`, `Categoria`, `Genero` y `Clave`, y caja en `10_Caja` con captura `R4:W8`, listas dependientes por `INDIRECTO` y nombres definidos, y líneas `A9:P13` calculadas. Sin macros ni botones.
+**Libro `Tienda de ropa (en desarrollo).xlsx`:** 16 hojas, generado por `tools\build_tienda.py` desde los ocho CSV limpios; tabla `Ventas` con 3,000 líneas / 1,200 tickets, catálogos canónicos, `03_Productos` con columnas `A:K`, cuatro nombres definidos y caja legacy en `10_Caja`: encabezado `B4:B6`, productos en `E9:E13`, cantidades en `F9:F13` y líneas `A9:P13` calculadas.
 
-**Libro `Tienda de ropa (con formulario).xlsm`:** retirado. No se genera ni se entrega; el generador `tools\build_caja_xlsm.py` también se eliminó.
+**Prototipo `Nueva carpeta\Tienda de ropa (en desarrollo) legacy.xlsm`:** formulario `G3:J7` con listas dependientes de `UNICOS`/`FILTRAR`, derrames auxiliares en `R:W`, tabla `datosCaja` y macro grabada `agregarProducto`. Está en revisión: faltan los demás módulos VBA, los totales y las validaciones quedaron desalineados al insertar filas, y el ID se resuelve solo por `NombreProducto`.
 
 ---
 
@@ -59,7 +60,7 @@ Los archivos tienen roles distintos:
 1. **No hay un modelo de Power Pivot real.** El libro entregable es `.xlsx`: `12_Modelo` documenta tablas, relaciones y medidas como texto, y las 4 tablas dinámicas son dinámicas normales; `11_Analisis` usa `SUMIFS` sobre `Calculos`, no DAX. Es una simulación didáctica, no un modelo cargado. El análisis del `.xlsm` retirado queda solo como contexto histórico.
 2. **Las columnas `NombreProducto`, `Categoria` y `NombreVendedor` en `08_Ventas` son un workaround** para que `SUMIFS` funcione; en un modelo DAX real vendrían de las dimensiones con `RELATED`.
 3. **El dashboard aún debe ajustarse a la pantalla** del laboratorio.
-4. **Compatibilidad de la caja:** requiere nombres definidos e `INDIRECTO`; no depende de `FILTRAR`, `UNICOS` ni VBA.
+4. **Compatibilidad de la caja:** el entregable requiere cuatro nombres definidos y `BUSCARV`; no depende de `FILTRAR`, `UNICOS` ni VBA. El prototipo sí requiere Microsoft 365/Excel 2021.
 5. **Riesgo de performance:** 21,000 fórmulas en `09_Calculos`.
 
 ---
@@ -92,15 +93,15 @@ Además, dos redundancias son **controladas, no errores**: `PrecioUnitario` y `C
 ## 5. Sugerencias
 
 1. **Define el objetivo antes de seguir:** ¿curso solo con Excel “plano” (estado actual, válido como fallback) o curso con Power Pivot real? Si es lo segundo, hay que convertir `12_Modelo` en un modelo de datos de verdad y quitar las columnas de apoyo.
-2. **Usa el libro “en desarrollo” ya regenerado** como copia de trabajo y entregable; el `.xlsm` quedó retirado y no se entrega.
+2. **Usa el libro “en desarrollo” ya regenerado** como copia de trabajo y entregable; el prototipo `.xlsm` queda fuera hasta terminar su revisión.
 3. **Esas correcciones ya están aplicadas** en el libro regenerado; no hace falta rehacerlas a mano.
 4. **Renombra `12_Modelo` a “Modelo (documentado)”** si no se va a construir el modelo real. Evita prometer DAX que no existe en el archivo.
 5. **Agrega una tabla de “redundancias permitidas vs. workarounds”** al material del instructor: foto de precio/costo = permitida; `NombreProducto`/`Categoria`/`NombreVendedor` en hechos = workaround del `SUMIFS`.
 6. **Limpieza menor:** ya no aplica al libro regenerado; `FechaIngreso` y `Activo` salen canónicos desde los CSV.
-7. **Validación final en laboratorio:** listas dependientes por `INDIRECTO`, nombres definidos, resolución, separador de funciones y presencia de Power Pivot, tal como ya está en el índice (`proyecto_integrador_excel_punto_de_venta.md:145-157`).
+7. **Validación final en laboratorio:** validación de `ListaProductosIDs`, cuatro nombres definidos, resolución, separador de funciones y presencia de Power Pivot, tal como ya está en el índice.
 
 ---
 
 ## 6. Alcance y riesgo de este informe
 
-El paquete entregable sí se abrió en Excel para probar la caja: al elegir `Vestidos / Niña / Vestido infantil / 4 / Rosa / 2`, `X4` devolvió `P0077`, `E9` devolvió `P0077` y `I9` devolvió `698`. El análisis sobre el libro propuesto original se infirió del XML interno y de openpyxl. Riesgo: si el `.xlsm` histórico se generó con Power Pivot en otro equipo, confirma en la cinta si aparece **Modelo** antes de dar por cierta la ausencia; no se encontró `xl/model/` dentro del archivo.
+El paquete entregable quedó alineado celda por celda con el legacy original y se verificó con openpyxl: mismas 16 hojas, cuatro nombres definidos, tablas, validaciones y celdas. El prototipo se revisó en solo lectura: su macro `agregarProducto` existe en `Module1`, pero no están los otros módulos referenciados por los botones. Riesgo: si el `.xlsm` histórico se generó con Power Pivot en otro equipo, confirma en la cinta si aparece **Modelo** antes de dar por cierta la ausencia; no se encontró `xl/model/` dentro del archivo.

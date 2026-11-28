@@ -154,9 +154,9 @@ Para convertir TODAS las variantes a "PLAYERA":
 
 **Fórmula más directa y legible** (usando una tabla auxiliar de categorías):
 
-Supongamos que la categoría sucia está en `C2` y que en la hoja `Categorias`
-la columna `A` tiene la lista canónica (`PLAYERA`, `BLUSA`, `VESTIDO`, etc.).
-La fórmula sería:
+Supongamos que la categoría sucia está en `C2` y que en una tabla auxiliar
+`Categorias` que crees para el ejercicio la columna `A` tiene la lista canónica
+(`PLAYERA`, `BLUSA`, `VESTIDO`, etc.). La fórmula sería:
 
 ```excel
 =SI.ERROR(BUSCARV(MAYUSC(ESPACIOS(C2)),Categorias!$A:$A,1,FALSO),"OTROS")

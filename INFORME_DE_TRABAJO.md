@@ -13,7 +13,7 @@
 - `datos\productos.csv` usa `IDCategoria` e `IDGenero` como llaves foráneas hacia las tablas maestras.
 - No existe `datos\variantes.csv`; Talla y Color viven en `productos.csv` junto con `PrecioCosto` y `PrecioVenta`.
 - `datos_sucios` se deja sucio a propósito como ejercicio de limpieza.
-- El entregable es `Tienda de ropa (en desarrollo).xlsx`, generado por `tools\build_tienda.py`. No se entrega `.xlsm`, VBA ni botones.
+- El entregable es `Tienda de ropa (en desarrollo).xlsx`, generado por `tools\build_tienda.py`. No se entrega `.xlsm` ni VBA; el `.xlsx` conserva los botones legacy, pero no contiene módulos ejecutables.
 - Cualquier cifra, fórmula o nombre anterior que aparezca más abajo describe el estado "antes" o el análisis histórico, no el paquete entregable.
 
 ---
@@ -24,7 +24,7 @@ Se analizó `DIPLOMADI.xlsx` y se concluyó que sirve como ejemplo de "antes", p
 
 Con ese diagnóstico se rediseñó el proyecto completo para una **tienda de ropa**, con un modelo lógico normalizado, un modelo analítico en estrella, volúmenes realistas, una estructura de libro por capas, un temario por bloques y una caja que funciona con fórmulas y listas dependientes.
 
-El resultado son ocho CSV limpios, un libro `.xlsx` con 16 hojas, 3,000 líneas de venta, tablas y gráficas dinámicas, una hoja `12_Modelo` que documenta relaciones y medidas, un dashboard y una caja en `10_Caja` con captura `R4:W8` y líneas calculadas en `A9:P13`.
+El resultado son ocho CSV limpios, un libro `.xlsx` con 16 hojas, 3,000 líneas de venta, tablas y gráficas dinámicas, una hoja `12_Modelo` que documenta relaciones y medidas, un dashboard y una caja legacy en `10_Caja` con productos en `E9:E13`, cantidades en `F9:F13` y líneas calculadas en `A9:P13`.
 
 ---
 
@@ -59,15 +59,15 @@ La regla para la clase es: **primero se explica el modelo normalizado, después 
 
 El curso trabaja con un solo libro que va creciendo: datos, cálculos, operación, análisis, presentación y apoyo. El libro entregable es `.xlsx`; `12_Modelo` documenta relaciones y medidas como texto y las tablas dinámicas son tablas dinámicas normales, no un modelo de Power Pivot cargado.
 
-### 3.3 Caja sin macros
+### 3.3 Caja legacy
 
-`10_Caja` usa cinco líneas fijas. La captura ocurre en `R4:W8` en cascada: categoría → género → producto → talla → color → cantidad. `X4:X8` devuelve el `IDProducto` con `INDICE` + `COINCIDIR` sobre `03_Productos!$N$2:$N$81`; las líneas `A9:P13` se calculan solas con `BUSCARV`.
+`10_Caja` usa cinco líneas fijas. El encabezado captura vendedor, cliente y método de pago en `B4:B6` y calcula sus IDs en `C4:C6`. El producto se elige por `IDProducto` en `E9:E13` desde `ListaProductosIDs`; la cantidad se captura en `F9:F13` y las líneas `A9:P13` se calculan con `BUSCARV` sobre `03_Productos!$A$2:$K$81`.
 
-Las listas dependientes usan `INDIRECTO` y nombres definidos de `02_Parametros`. No se usan `BUSCARX`, `FILTRAR`, `UNICOS`, `OFFSET`, VBA ni botones.
+Solo hay cuatro nombres definidos: `ListaClientesNombres`, `ListaMetodosNombres`, `ListaProductosIDs` y `ListaVendedoresNombres`. No se usan `BUSCARX`, `FILTRAR`, `UNICOS`, `OFFSET` ni VBA en el entregable.
 
-### 3.4 Categorías y géneros como maestras
+### 3.4 Categorías y géneros como texto del catálogo
 
-`Categorias` y `Generos` tienen sus propios CSV y tablas en `02_Parametros`. `Productos` guarda solo `IDCategoria` e `IDGenero`; `Categoria` y `Genero` se calculan con `BUSCARV` dentro del libro. Así se evita derivar catálogos maestros desde el propio catálogo de productos con `UNICOS`.
+`categorias.csv` y `generos.csv` siguen existiendo como maestras, pero el libro legacy guarda `Categoria` y `Genero` como texto en `03_Productos!C:D`, sin columnas `IDCategoria`/`IDGenero` ni tablas `Categorias`/`Generos` dentro del libro. `OrdenTalla` es un número de apoyo para ordenar tallas.
 
 ---
 
@@ -79,8 +79,8 @@ Las listas dependientes usan `INDIRECTO` y nombres definidos de `02_Parametros`.
 | `docs/00_diagnostico.md` | Análisis del archivo actual | Qué contiene, qué sirve, problemas, severidad y veredicto |
 | `docs/01_modelo_relacional.md` | Diseño del modelo | Modelo lógico 3NF, modelo estrella, diccionario, relaciones, medidas DAX y guion de explicación |
 | `docs/02_datos_y_archivos.md` | Datos y organización | Volúmenes, reglas de generación, estructura de libro y hojas, convenciones, QA y problemas frecuentes |
-| `docs/03_temario_y_clase.md` | Temario y ejecución | Mapa de herramientas, bloques 0 a 5, caja sin macros, plan de sesiones, rúbrica y guion de cierre |
-| `docs/08_caja_formulario_productos.md` | Guía de la caja | Catálogos maestros, captura `R4:W8`, `A9:P13`, compatibilidad y límites |
+| `docs/03_temario_y_clase.md` | Temario y ejecución | Mapa de herramientas, bloques 0 a 5, caja legacy, plan de sesiones, rúbrica y guion de cierre |
+| `docs/08_caja_formulario_productos.md` | Guía de la caja | Caja legacy, prototipo con formulario dinámico, compatibilidad y límites |
 | `INFORME_ESTADO_Y_MODELO.md` | Estado final del paquete | Inventario, validaciones, decisiones y riesgos del entregable |
 
 ---
@@ -105,10 +105,9 @@ Totales canónicos: `Importe` `1,787,099.15`; utilidad `987,084.15`; margen `55.
 ### 5.2 Flujo de datos
 
 ```text
-Categorias + Generos → Productos → 10_Caja (R4:W8)
-                                      → X4:X8 (IDProducto)
-                                      → A9:P13 (líneas calculadas)
-                                      → copiar valores a 08_Ventas
+Categorias + Generos → Productos → 10_Caja (E9:F13)
+                                       → A9:P13 (líneas calculadas)
+                                       → copiar valores a 08_Ventas
 Catálogos → Ventas → 09_Calculos → 11_Analisis / 13_Dashboard
 ```
 
@@ -116,14 +115,10 @@ Catálogos → Ventas → 09_Calculos → 11_Analisis / 13_Dashboard
 
 ## 6. Correcciones finales de consistencia
 
-- Se separaron `Categorias` y `Generos` en CSV propios y se eliminó la dependencia de `UNICOS` desde `Productos`.
-- `productos.csv` pasó a usar `IDCategoria` e `IDGenero`; el libro calcula `Categoria`, `Genero` y `Clave`.
-- Se retiraron `tools\build_caja_xlsm.py` y `Tienda de ropa (con formulario).xlsm`; la caja equivalente vive en `Tienda de ropa (en desarrollo).xlsx`.
-- Se movió `ListaNombresProductos` a la columna `F` de `02_Parametros` y se crearon nombres `Gen_*`, `Prod_*`, `Talla_*` y `Color_*` en columnas posteriores.
-- `10_Caja` dejó de depender de `N9:N13` como lista de nombres: ahora la selección ocurre en `R4:W8`.
-- Se eliminaron `FILTRAR` y `UNICOS` de la lógica de la caja y de los documentos de clase; quedan solo como tema opcional de Microsoft 365.
-- Se validó `ñ` en `ListaCategorias` y en los nombres `Gen_*` mediante sustitución a `n`.
-- Se actualizaron los informes, el temario, las actividades y las guías de datos para que describan el mismo estado final.
+- El libro y el generador se alinearon al diseño legacy: `03_Productos` con columnas `A:K`, cuatro nombres definidos y caja con selección por `IDProducto`.
+- Se retiraron los catálogos maestros internos, las llaves `IDCategoria`/`IDGenero`, la columna `Clave` y los nombres `Gen_*`, `Prod_*`, `Talla_*` y `Color_*`.
+- El prototipo con formulario dinámico se dejó en `Nueva carpeta\Tienda de ropa (en desarrollo) legacy.xlsm` como revisión pendiente; no se incorporó al entregable.
+- Se actualizaron los informes, el temario, las actividades y las guías de datos para que describan el estado legacy y distingan el prototipo.
 
 ---
 
@@ -135,19 +130,14 @@ Catálogos → Ventas → 09_Calculos → 11_Analisis / 13_Dashboard
 - Modelo lógico 3NF y modelo estrella documentados.
 - Ocho CSV limpios y validados.
 - Libro `.xlsx` regenerado con 16 hojas.
-- Caja con listas dependientes, `X4:X8` y `A9:P13` probadas en Excel.
+- Caja legacy con `ListaProductosIDs`, líneas `A9:P13` y totales `I15`, `L15` y `N15` verificadas en el libro.
 - Tablas dinámicas, gráficas y dashboard probados con los datos regenerados.
-- Documentación actualizada para `.xlsx`, sin macros y sin botones.
+- Documentación actualizada para `.xlsx` con caja legacy; el prototipo se documenta como extensión opcional.
 
 ### Validación realizada
 
-Al elegir `Vestidos / Niña / Vestido infantil / 4 / Rosa / 2` en la caja:
-
-- `X4` devuelve `P0077`.
-- `Y4` devuelve `698`.
-- `E9` devuelve `P0077`.
-- `I9` devuelve `698`.
-- `N9` devuelve `Vestido infantil`.
+- El libro versionado coincide celda por celda con el legacy original: 16 hojas, cuatro nombres definidos, tablas, validaciones y dimensiones.
+- En el prototipo se confirmó que `agregarProducto` existe en `Module1` y que el botón **Agregar Producto** apunta a esa macro; los demás macros referenciados por botones aún no están en el `.xlsm`.
 
 ### Pendiente
 
@@ -158,8 +148,8 @@ Al elegir `Vestidos / Niña / Vestido infantil / 4 / Rosa / 2` en la caja:
 ### Riesgos
 
 - `12_Modelo` documenta el modelo; no es un modelo de Power Pivot ejecutándose.
-- Las listas dependientes requieren nombres definidos estables en `02_Parametros`.
-- La caja no limpia sola las celdas dependientes cuando cambia una selección anterior; es una limitación deliberada sin VBA.
+- La caja depende de los cuatro nombres definidos y de que `ListaProductosIDs` siga apuntando a `03_Productos!$A$2:$A$81`.
+- El prototipo requiere Microsoft 365/Excel 2021 y aún debe alinear tabla, totales y macros antes de considerarse entregable.
 
 ---
 
@@ -168,7 +158,7 @@ Al elegir `Vestidos / Niña / Vestido infantil / 4 / Rosa / 2` en la caja:
 Validar el entregable en el equipo del laboratorio:
 
 1. Abrir `Tienda de ropa (en desarrollo).xlsx`.
-2. Probar las cinco listas dependientes de `R4:W8` y revisar `X4:X8`.
+2. Elegir productos en `E9:E13` y cantidades en `F9:F13`; revisar `A9:P13`.
 3. Copiar dos líneas de `A9:P13` como valores en `08_Ventas` y ejecutar Datos → Actualizar todo.
 4. Revisar el dashboard y la segmentación.
 

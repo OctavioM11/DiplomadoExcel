@@ -8,8 +8,8 @@ Este documento explica cómo preparar los datos ficticios, cómo organizar los l
 
 | Tabla | Filas sugeridas | Detalle |
 |---|---:|---|
-| `Categorias` | 6 | Playeras, Blusas, Pantalones, Vestidos, Abrigos, Accesorios. Entregable en `datos/categorias.csv` y tabla maestra en `02_Parametros` |
-| `Generos` | 5 | Dama, Caballero, Unisex, Niño, Niña. Entregable en `datos/generos.csv` y tabla maestra en `02_Parametros` |
+| `Categorias` | 6 | Playeras, Blusas, Pantalones, Vestidos, Abrigos, Accesorios. Entregable en `datos/categorias.csv`; en el libro legacy son texto en `03_Productos!C` |
+| `Generos` | 5 | Dama, Caballero, Unisex, Niño, Niña. Entregable en `datos/generos.csv`; en el libro legacy son texto en `03_Productos!D` |
 | `Marcas` | 4 | Básica, Urbana, Elegante, Infantil |
 | `Tallas` | 17 | XS, S, M, L, XL, XXL, 28, 30, 32, 34, 36, 38, 2, 4, 6, 8, 10 |
 | `Colores` | 7 | Negro, Blanco, Azul, Rosa, Beige, Verde, Rojo |
@@ -178,7 +178,7 @@ Antes de dar los datos por buenos:
 
 Estos son ejemplos mínimos. El resto se puede generar siguiendo las reglas.
 
-Las tablas de esta sección son referencia de diseño para explicar catálogos separados. El paquete entregable en `datos/*.csv` usa exactamente el contrato de `docs/01_modelo_relacional.md`: categorías y géneros tienen archivos propios (`categorias.csv`, `generos.csv`) y `productos.csv` guarda `IDCategoria`/`IDGenero`. El libro calcula `Categoria`, `Genero` y `Clave` con `BUSCARV`. Tallas, colores y tipos de cliente siguen como texto en `productos.csv` y `clientes.csv`. `datos_sucios/` se mantiene sucio a propósito como ejercicio de limpieza.
+Las tablas de esta sección son referencia de diseño para explicar catálogos separados. El paquete entregable en `datos/*.csv` usa exactamente el contrato de `docs/01_modelo_relacional.md`: categorías y géneros tienen archivos propios (`categorias.csv`, `generos.csv`) y `productos.csv` guarda `IDCategoria`/`IDGenero`. El libro legacy guarda `Categoria` y `Genero` como texto en `03_Productos!C:D` y no incluye `Clave`. Tallas, colores y tipos de cliente siguen como texto en `productos.csv` y `clientes.csv`. `datos_sucios/` se mantiene sucio a propósito como ejercicio de limpieza.
 
 ### 3.1 Categorías
 
@@ -289,7 +289,7 @@ Nota: `C000` debe llamarse exactamente "Público general" en la columna `NombreC
 | P0009 | Vestido casual | C04 | G01 | M | 3 | Beige | Elegante | 300 | 699 | Sí |
 | P0010 | Abrigo largo | C05 | G01 | L | 4 | Negro | Elegante | 550 | 1,199 | Sí |
 
-`Categoria`, `Genero` y `Clave` no están en el CSV: se calculan en el libro con `BUSCARV` sobre `Categorias` y `Generos`, y con la concatenación `NombreProducto|Talla|Color`.
+`Categoria` y `Genero` no están en el CSV: el libro legacy los escribe como texto desde `categorias.csv` y `generos.csv`. Tampoco hay columna `Clave`; la combinación `NombreProducto|Talla|Color` identifica el SKU en los CSV.
 
 En el modelo lógico, `P0001` es una variante y pertenece al producto `PRO001` "Playera básica cuello redondo". En el modelo analítico se aplana y se llama `Productos`.
 
@@ -305,7 +305,7 @@ Razones:
 
 - No hay enlaces entre libros que se rompan.
 - El modelo de Power Pivot queda dentro del mismo archivo.
-- Las listas dependientes, nombres definidos y fórmulas viven en el mismo lugar; no hay macros ni botones.
+- Las listas de catálogo, nombres definidos y fórmulas viven en el mismo lugar; no hay VBA ejecutable, aunque el libro conserva botones legacy sin código.
 - Es más fácil distribuir un solo archivo.
 - El participante ve el flujo completo en un solo lugar.
 
@@ -321,7 +321,7 @@ Razones:
 |---:|---|---|---|---|
 | 1 | `00_Inicio` | Presentación | Portada, índice, instrucciones, versión | Sí |
 | 2 | `01_Diccionario` | Apoyo | Tablas, columnas, tipos, reglas | Sí |
-| 3 | `02_Parametros` | Apoyo | Descuentos, listas, umbrales | No |
+| 3 | `02_Parametros` | Apoyo | Descuentos y valores de apoyo | No |
 | 4 | `03_Productos` | Datos | Catálogo de SKU | Sí |
 | 5 | `04_Clientes` | Datos | Catálogo de clientes | Sí |
 | 6 | `05_Vendedores` | Datos | Catálogo de vendedores | Sí |
@@ -361,7 +361,7 @@ Los colores ayudan a que el participante se ubique y a que el instructor diga "v
 | `Tienda_01_Funciones.xlsx` | Bloque 2 | Columnas de apoyo, parámetros y hoja de resumen |
 | `Tienda_02_Dinamicas.xlsx` | Bloque 3 | Tablas y gráficas dinámicas básicas |
 | `Tienda_03_Modelo.xlsx` | Bloque 4 | Modelo de Power Pivot, relaciones y medidas |
-| `Tienda_04_Final.xlsx` | Bloque 5 y cierre | Dashboard, caja sin macros y cierre |
+| `Tienda_04_Final.xlsx` | Bloque 5 y cierre | Dashboard, caja legacy y cierre |
 
 Cada archivo es una foto del anterior más lo construido en el bloque. Si alguien se atrasa o se le descompone el archivo, empieza el siguiente bloque con tu versión.
 
@@ -394,7 +394,7 @@ Cada archivo es una foto del anterior más lo construido en el bloque. Si alguie
 
 - Se ocultan `02_Parametros`, `08_Ventas`, `09_Calculos`, `12_Modelo` y `15_DatosSucios` en la versión final.
 - Se protege el dashboard para que no se muevan gráficas y segmentaciones.
-- No se protege `10_Caja` para poder editar `R4:W8` y conservar las validaciones de las listas.
+- No se protege `10_Caja` para poder editar `E9:F13` y conservar las validaciones de las listas.
 - Se deja visible `00_Inicio`, `10_Caja`, `11_Analisis`, `13_Dashboard` y `14_Ayuda`.
 
 ---
@@ -549,7 +549,7 @@ Debe dar 0. Repite con las otras dimensiones.
 | La relación "no encuentra" los datos | Espacios al final o mayúsculas inconsistentes | `ESPACIOS`, `MAYUSC`, o limpiar con Power Query |
 | Los meses salen en orden alfabético | Falta ordenar por `Mes` | En Power Pivot: Ordenar por columna |
 | La tabla dinámica no muestra la venta nueva | Falta actualizar | Datos → Actualizar todo; no hay botón |
-| La lista dependiente no muestra opciones | Falta el nombre definido o cambió el prefijo | Revisar `INDIRECTO` y los nombres en `02_Parametros` |
+| La lista de productos no muestra opciones | Falta `ListaProductosIDs` o cambió el rango | Revisar los cuatro nombres definidos y `03_Productos!$A$2:$A$81` |
 | `BUSCARX` no existe | Excel anterior a 2021 | Usar `BUSCARV` o `INDICE` + `COINCIDIR` |
 | Las fórmulas piden `;` en lugar de `,` | Configuración regional distinta de es-MX | Configurar Excel en español México; el material usa coma y no se reescribe con punto y coma |
 | Folio repetido | La tabla de ventas quedó vacía o con texto en el folio | Revisar `MAX(Ventas[IDVenta])` y el tipo de dato |

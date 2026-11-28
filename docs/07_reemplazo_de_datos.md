@@ -35,14 +35,14 @@ el nombre de la tabla no se tocan.
 | Hoja | Rol en el reemplazo |
 |------|---------------------|
 | `08_Ventas` | Tabla de hechos `Ventas`, oculta; aquí se reemplazan las 3,000 líneas |
-| `02_Parametros` | Tablas maestras `Categorias`/`Generos` y listas dependientes de la caja |
-| `03_Productos` | Catálogo de SKU con `IDCategoria`, `IDGenero`, `Categoria`, `Genero` y `Clave`; valida `IDProducto` |
+| `02_Parametros` | Descuentos y valores de apoyo; conserva los cuatro nombres definidos de las listas |
+| `03_Productos` | Catálogo de SKU en columnas `A:K`, con `Categoria` y `Genero` como texto; valida `IDProducto` |
 | `04_Clientes` | Catálogo de clientes; valida `IDCliente` |
 | `05_Vendedores` | Catálogo de vendedores; valida `IDVendedor` |
 | `06_MetodosPago` | Catálogo de métodos de pago; valida `IDMetodoPago` |
 | `07_Calendario` | Calendario; valida que cada `Fecha` exista |
 | `09_Calculos` | Fórmulas de control y revisión de los totales |
-| `10_Caja` | Operación diaria; no se reemplaza, consume los catálogos y las listas dependientes de `02_Parametros` |
+| `10_Caja` | Operación diaria; no se reemplaza, consume `ListaProductosIDs` y los catálogos del libro |
 
 `08_Ventas` está oculta a propósito para que el libro se abra en la caja o en el
 dashboard sin exponer la tabla de hechos. Para mostrarla: **clic derecho en la

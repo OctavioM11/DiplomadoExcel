@@ -1,98 +1,116 @@
 ---
-title: "Caja sin macros: catálogos maestros y lista en cascada"
+title: "Caja: entregable legacy y prototipo con formulario"
 ---
 
 # **Objetivo**
 
-Configurar `10_Caja` para que el cajero elija los datos en una secuencia de listas desplegables: **categoría → género → producto → talla → color**. La captura ocurre en `R4:W8`; las cinco líneas de `A9:P13` se calculan solas con fórmulas. No hay botones ni VBA.
+Explicar los dos estados que conviven hoy:
 
-El archivo de trabajo es `Tienda de ropa (en desarrollo).xlsx`, generado con `tools\build_tienda.py`. No se genera `Tienda de ropa (con formulario).xlsm` ni se usa `tools\build_caja_xlsm.py`: ese diseño quedó retirado porque dependía de macros y de una hoja auxiliar difícil de explicar en clase.
+1. **Entregable versionado:** `Tienda de ropa (en desarrollo).xlsx`, generado por `tools\build_tienda.py`, con la caja legacy basada en `IDProducto`.
+2. **Prototipo:** `Nueva carpeta\Tienda de ropa (en desarrollo) legacy.xlsm`, donde el cajero elige por categoría, género, producto, talla, color, marca y precio. No está versionado ni es el entregable final.
 
-Trabajarás con **Excel en español (México)**. Los argumentos de las fórmulas se separan con coma y no se escribe punto y coma dentro de una fórmula.
+Trabajarás con **Excel en español (México)**. Los argumentos de las fórmulas se separan con coma.
 
-# **Compatibilidad**
+---
 
-La caja no usa `UNICOS`, `FILTRAR` ni otras funciones dinámicas de Microsoft 365. Las listas dependientes se resuelven con nombres definidos y `INDIRECTO`, disponibles en versiones anteriores. Tampoco usa `OFFSET`: las listas apuntan a rangos fijos y claros dentro de `02_Parametros`.
+# **1. Entregable versionado: caja legacy**
 
-La tabla maestra es `Categorias`, no un resultado calculado desde `Productos`. `Generos` también es maestra. `Productos` guarda `IDCategoria` e `IDGenero` como llaves foráneas; las columnas `Categoria`, `Genero` y `Clave` son cálculos de apoyo para lectura y búsqueda. Así, al dar de alta un producto nuevo se elige una categoría existente y no se escribe texto libre.
+El archivo es `.xlsx`. No contiene `vbaProject.bin`, aunque la hoja conserva formas VML con textos de botones que apuntan a macros. Las macros fuente están en `tools\modPOS.bas` y para usarlas hay que convertir/importar en un `.xlsm`.
 
-# **Tablas maestras**
+## Mapa de `10_Caja`
 
-En la hoja oculta `02_Parametros` están:
-
-| Tabla | Columnas | Uso |
+| Celda | Contenido | Origen |
 |---|---|---|
-| `Categorias` | `IDCategoria`, `Categoria` | Maestra de categorías; origen de `ListaCategorias`. |
-| `Generos` | `IDGenero`, `Genero` | Maestra de géneros. |
-| `DescuentosTipoCliente` | `TipoCliente`, `Descuento` | 0 %, 5 % y 10 %. |
+| `B2` / `B3` | Folio / Fecha | Fórmulas sobre `Ventas` |
+| `B4` / `C4` | Vendedor / `IDVendedor` | `ListaVendedoresNombres` + `INDICE` + `COINCIDIR` |
+| `B5` / `C5` | Cliente / `IDCliente` | `ListaClientesNombres` + `INDICE` + `COINCIDIR` |
+| `B6` / `C6` | Método de pago / `IDMetodoPago` | `ListaMetodosNombres` + `INDICE` + `COINCIDIR` |
+| `D5` | Tipo de cliente | `INDICE` + `COINCIDIR` sobre `04_Clientes` |
+| `E9:E13` | `IDProducto` | `ListaProductosIDs` |
+| `F9:F13` | Cantidad | Entero de 0 a 10 |
+| `A9:P13` | Líneas del ticket | Cálculo con `BUSCARV` |
+| `I15`, `L15`, `N15` | Importe, costo y utilidad totales | `SUMA` de `I9:I13`, `L9:L13` y `M9:M13` |
+| `A18:P18` | Instrucción de uso | Texto fijo |
 
-`03_Productos` conserva la tabla `Productos` con 80 SKU y estas columnas relevantes:
+Solo hay cuatro nombres definidos:
 
-| Columna | Contenido |
+- `ListaClientesNombres`
+- `ListaMetodosNombres`
+- `ListaProductosIDs`
+- `ListaVendedoresNombres`
+
+`03_Productos` tiene 80 SKU y columnas `A:K`: `IDProducto`, `NombreProducto`, `Categoria`, `Genero`, `Talla`, `OrdenTalla`, `Color`, `Marca`, `PrecioCosto`, `PrecioVenta` y `Activo`. Categoría y género son texto, no IDs. `OrdenTalla` es solo un orden numérico para ordenar tallas.
+
+## Prueba rápida
+
+| Revisión | Resultado esperado |
 |---|---|
-| `IDProducto` | `P0001` a `P0080`. |
-| `NombreProducto` | Nombre del estilo. |
-| `IDCategoria` | FK a `Categorias`. |
-| `IDGenero` | FK a `Generos`. |
-| `Talla`, `Color` | Variante del SKU. |
-| `Categoria`, `Genero` | `BUSCARV` de apoyo para los alumnos. |
-| `Clave` | `NombreProducto|Talla|Color`, usada para encontrar el SKU exacto. |
+| `B4`, `B5`, `B6` | Laura Gómez / Público general / Efectivo |
+| `D5` | Público general |
+| `E9` | `P0001` |
+| `F9` | `1` |
+| `I9` | `199` |
+| `N9` | Playera básica cuello redondo |
+| `I15` | Total de las cinco líneas |
+| Nombres definidos | Cuatro |
 
-# **Formulario visible**
+## Uso
 
-El formulario está a la derecha de `10_Caja`, en `R2:Y8`:
+1. Abre `Tienda de ropa (en desarrollo).xlsx`.
+2. Elige vendedor, cliente y método de pago en `B4:B6`.
+3. Elige productos en `E9:E13` y cantidades en `F9:F13`.
+4. En un `.xlsm` con `tools\modPOS.bas`, usa `NuevoTicket` y `CobrarTicket`. En el `.xlsx` sin VBA, copia `A9:P13` con Pegado especial → Valores a `08_Ventas`.
+5. Actualiza el dashboard con `ActualizarTablero` o con Datos → Actualizar todo.
+
+Limitación: hay cinco líneas fijas. Para más productos se necesita VBA o ampliar el bloque y ajustar el macro.
+
+---
+
+# **2. Prototipo con formulario**
+
+El prototipo está en `Nueva carpeta\Tienda de ropa (en desarrollo) legacy.xlsm`. Es un avance para mejorar la UX: el cajero no teclea ni busca el `IDProducto`.
+
+## Mapa del formulario
 
 | Celda | Dato | Origen |
 |---|---|---|
-| `R4:R8` | Categoría | `ListaCategorias`. |
-| `S4:S8` | Género | `Gen_Playeras`, `Gen_Blusas`, etc., según la categoría. |
-| `T4:T8` | Producto | `Prod_Categoria_Genero`, según categoría y género. |
-| `U4:U8` | Talla | `Talla_NombreProducto`, según el producto. |
-| `V4:V8` | Color | `Color_NombreProducto_Talla`, según producto y talla. |
-| `W4:W8` | Cantidad | Entero de 1 a 10. |
-| `X4:X8` | `IDProducto` | `INDICE` + `COINCIDIR` sobre la columna `Clave`. |
-| `Y4:Y8` | Importe | `Cantidad × PrecioUnitario × (1 − Descuento)`. |
+| `H4` | Categoría | Nombre definido `listaCategorias = Productos[Categoria]` |
+| `H5` | Género | Derrame de `UNIQUE(FILTER(Productos[Genero], ...))` en `R4` |
+| `H6` | Producto | Derrame filtrado por categoría y género en `S4` |
+| `H7` | Talla | Derrame filtrado en `T4` |
+| `J4` | Color | Derrame filtrado en `U4` |
+| `J5` | Marca | Derrame filtrado en `V4` |
+| `J6` | Precio | `=$W$4`, primer precio del derrame filtrado |
+| `J7` | Cantidad | Entrada manual; hoy no tiene etiqueta visible |
 
-Las listas dependientes usan nombres definidos directos. No hay una hoja `16_Formulario` ni fórmulas `OFFSET`.
+El bloque de líneas bajó a `A11:P16` y vive en la tabla `datosCaja`. La columna `E` resuelve el ID con `INDICE` + `COINCIDIR` sobre `datosCaja[[#This Row],[Producto]]`. Las validaciones de cantidad están en `F16:F18`, fuera de la tabla.
 
-# **Uso paso a paso**
+El botón **Agregar Producto** llama a `agregarProducto`, grabado en `Module1` del `.xlsm`.
 
-1. Abre `Tienda de ropa (en desarrollo).xlsx`. No pide habilitar macros.
-2. Confirma que `B4`, `B5`, `D5` y `B6` tengan vendedor, cliente, tipo de cliente y método de pago.
-3. En `R4` elige una categoría, por ejemplo `Playeras`.
-4. En `S4` elige un género, por ejemplo `Unisex`.
-5. En `T4` elige el producto `Playera básica cuello redondo`.
-6. En `U4` elige `S` y en `V4` elige `Negro`.
-7. Escribe la cantidad en `W4`.
-8. Revisa `X4` e `Y4`: el resultado esperado es `P0001` y `199` para `Público general`.
-9. Repite en `R5:W8` para capturar hasta cinco líneas.
-10. Las filas `9:13` de `A:P` se llenan solas. Para pasarlas a `08_Ventas`, selecciona `A9:P13`, copia y pega con **Pegado especial → Valores** al final de la tabla `Ventas`.
+## Estado de la revisión
 
-**No escribas en `E9:P13` a mano.** Esa tabla es un reflejo calculado de la captura. Si cambias categoría o género después de elegir producto, revisa que producto, talla y color sigan siendo válidos; la caja no puede limpiar celdas sin VBA.
+Lo que ya funciona:
 
-# **Prueba rápida**
+- Selección en cascada sin escribir IDs.
+- Precio, nombre, talla y color se copian a la línea.
+- El botón está enlazado a la macro grabada.
 
-| Revisión | Resultado esperado |
-|---|---|
-| `R4` | `Playeras` |
-| `S4` | `Unisex` |
-| `T4` | `Playera básica cuello redondo` |
-| `U4` | `S` |
-| `V4` | `Negro` |
-| `W4` | `1` |
-| `X4` | `P0001` |
-| `Y4` | `199` |
-| `E9` | `P0001` |
-| `N9` | `Playera básica cuello redondo` |
+Pendientes antes de adoptarlo:
 
-# **Checklist final**
+- Importar también `tools\modPOS.bas`: los botones `NuevoTicket`, `CobrarTicket` y `ActualizarTablero` están referenciados, pero ese módulo no existe dentro del `.xlsm`.
+- Cambiar `Rows("12:12").Insert` por `ListRows.Add` sobre `datosCaja` para que la tabla, las validaciones y los totales crezcan juntos.
+- Corregir totales: hoy `I20=SUMA(I16:I18)` excluye las filas `12:15`. Conviene `=SUMA(datosCaja[Importe])`, `=SUMA(datosCaja[CostoTotal])` y `=SUMA(datosCaja[Utilidad])`.
+- Etiquetar `I7` como `Cantidad:` y mover la validación a `datosCaja[Cantidad]`.
+- Resolver el ID con `NombreProducto|Talla|Color`; `NombreProducto` solo puede repetirse con distintas tallas, colores o precios.
+- Cambiar `listaCategorias` a una lista sin duplicados, por ejemplo `UNICOS(Productos[Categoria])`.
+- Evitar `Select`/`Activate` en la macro y fijar `Application.ScreenUpdating = False`.
 
-| Revisión | Resultado esperado |
-|---|---|
-| Macros | Cero; el libro es `.xlsx` y no contiene VBA. |
-| Listas | Categoría, género, producto, talla y color dependientes. |
-| Catálogos | `Categorias` y `Generos` existen como tablas maestras. |
-| Captura | Solo `R4:W8`; la tabla `A9:P13` se calcula sola. |
-| Producto repetido | La `Clave` distingue talla y color. |
-| Filas | Máximo cinco líneas por ticket. |
-| Nombres definidos | Rangos directos; no hay `OFFSET` ni listas vacías. |
+## Compatibilidad
+
+El prototipo depende de `UNICOS`, `FILTRAR` y `ANCHORARRAY` (fórmulas guardadas como `_xlfn.*`). Requiere Microsoft 365 o Excel 2021. En versiones anteriores mostrará `#NOMBRE?`. El entregable `.xlsx` no tiene esta dependencia.
+
+---
+
+# **3. Regla para el curso**
+
+Usar el entregable `.xlsx` para la clase compatible y repetible. Mostrar el prototipo solo como extensión opcional de Microsoft 365/VBA, y no mezclarlo con las instrucciones del libro versionado hasta que los pendientes anteriores estén resueltos.

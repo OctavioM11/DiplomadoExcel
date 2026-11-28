@@ -9,6 +9,7 @@ Documento índice para el instructor. El caso es una tienda de ropa con un punto
 - No existe `datos\variantes.csv`; Talla y Color viven en `productos.csv` junto con `PrecioCosto` y `PrecioVenta`.
 - `datos_sucios` se deja sucio a propósito como ejercicio de limpieza.
 - Cualquier cifra, fórmula o nombre anterior que aparezca más abajo describe el estado "antes" o el análisis histórico, no el paquete entregable.
+- El entregable versionado es la caja legacy de `Tienda de ropa (en desarrollo).xlsx`. El prototipo con formulario dinámico vive en `Nueva carpeta\Tienda de ropa (en desarrollo) legacy.xlsm` y no forma parte del paquete.
 
 Este documento reemplaza la versión anterior. El detalle está separado en cuatro documentos para que puedas preparar cada parte de la clase sin mezclar conceptos:
 
@@ -17,7 +18,7 @@ Este documento reemplaza la versión anterior. El detalle está separado en cuat
 | [`docs/00_diagnostico.md`](docs/00_diagnostico.md) | Análisis del archivo `DIPLOMADI.xlsx`: qué sirve, qué falla y por qué no alcanza para el curso | Antes de diseñar; también como ejemplo de "antes" en clase |
 | [`docs/01_modelo_relacional.md`](docs/01_modelo_relacional.md) | Modelo lógico normalizado, modelo en estrella para Power Pivot, diccionario de datos, relaciones y medidas DAX | Para explicar el modelo y construir Power Pivot |
 | [`docs/02_datos_y_archivos.md`](docs/02_datos_y_archivos.md) | Volúmenes, reglas para generar datos ficticios, organización de libros y hojas, convenciones y control de calidad | Para preparar los archivos y los datos antes del curso |
-| [`docs/03_temario_y_clase.md`](docs/03_temario_y_clase.md) | Temario por bloques, actividades, caja sin macros, plan de sesiones, rúbrica y guion de cierre | Para dar la clase |
+| [`docs/03_temario_y_clase.md`](docs/03_temario_y_clase.md) | Temario por bloques, actividades, caja legacy, plan de sesiones, rúbrica y guion de cierre | Para dar la clase |
 
 ---
 
@@ -47,14 +48,14 @@ El hilo conductor es: **capturar → calcular → resumir → relacionar → aut
 - Ventas con varias líneas por ticket, descuentos por tipo de cliente y cantidad, y métodos de pago.
 - Análisis de ventas por periodo, categoría, producto, vendedor, cliente y forma de pago.
 - Margen y utilidad con el costo histórico guardado en la venta.
-- Un dashboard de una pantalla y una caja que se automatiza con **fórmulas**: `R4:W8` captura y `A9:P13` calcula, sin VBA.
+- Un dashboard de una pantalla y una caja legacy: `E9:E13` selecciona `IDProducto`, `F9:F13` captura cantidad y `A9:P13` calcula el ticket. El formulario dinámico se muestra solo como extensión opcional.
 
 **No incluye** (se menciona como "hacia dónde seguir")
 
 - Inventario completo, compras, proveedores y kardex. Se explican como módulo opcional en el modelo lógico.
 - Devoluciones y cancelaciones completas. Se explican como extensión opcional.
 - Facturación, impuestos reales, impresión térmica, usuarios y contraseñas.
-- VBA y macros en el entregable. Si se necesitara escribir nuevas filas automáticamente, sería una extensión posterior.
+- VBA y macros ejecutables en el entregable versionado. El prototipo con `agregarProducto` se deja fuera del paquete hasta que se alineen tablas, totales y el resto de macros.
 - Power Query a fondo, DAX avanzado, conexión a bases de datos externas.
 
 ---
@@ -85,11 +86,11 @@ Son dos cosas distintas y conviene enseñarlas así:
 
 El detalle está en [`docs/01_modelo_relacional.md`](docs/01_modelo_relacional.md).
 
-### 3.3 Caja sin macros
+### 3.3 Caja legacy y prototipo
 
-El entregable es `.xlsx` y no contiene VBA. En `10_Caja`, `R4:W8` captura categoría → género → producto → talla → color → cantidad; las listas dependientes se resuelven con `INDIRECTO` y nombres definidos de `02_Parametros`. Las cinco líneas de `A9:P13` se calculan solas.
+El entregable es `.xlsx` y no contiene VBA. En `10_Caja`, el encabezado usa `B4:B6` para vendedor, cliente y método de pago; sus IDs se calculan en `C4:C6`. El producto se elige por `IDProducto` en `E9:E13` desde `ListaProductosIDs`, la cantidad se captura en `F9:F13` y las cinco líneas de `A9:P13` se calculan con `BUSCARV`.
 
-La limitación se explica en [`docs/08_caja_formulario_productos.md`](docs/08_caja_formulario_productos.md): no hay botón para limpiar ni para copiar a `08_Ventas`; el alumno copia y pega como valores, y luego usa Datos → Actualizar todo. Para escribir filas nuevas automáticamente haría falta VBA, que queda como extensión posterior.
+Solo existen cuatro nombres definidos: `ListaClientesNombres`, `ListaMetodosNombres`, `ListaProductosIDs` y `ListaVendedoresNombres`. La limitación de cinco líneas fijas se explica en [`docs/08_caja_formulario_productos.md`](docs/08_caja_formulario_productos.md), donde también se documenta el prototipo con `UNICOS`/`FILTRAR` y la macro `agregarProducto`. Ese prototipo es extensión opcional, no el entregable.
 
 ### 3.4 Los datos se guardan como "foto"
 
@@ -106,7 +107,7 @@ En la venta se guarda el precio y el costo del momento. Aunque el catálogo camb
 | 2 | Tablas y gráficas dinámicas | Tablas dinámicas, gráficas, segmentaciones y límites | `Tienda_02_Dinamicas.xlsx` |
 | 3 | Power Pivot | Modelo, relaciones, calendario y medidas | `Tienda_03_Modelo.xlsx` |
 | 4 | Dashboard | Tablero de una pantalla con indicadores y filtros | `Tienda_04_Final.xlsx` |
-| 5 | Caja sin macros y cierre | Caja funcionando, demostración final | `Tienda_04_Final.xlsx` |
+| 5 | Caja legacy y cierre | Caja funcionando, demostración final | `Tienda_04_Final.xlsx` |
 
 La carga sugerida y el plan de sesiones están en [`docs/03_temario_y_clase.md`](docs/03_temario_y_clase.md).
 
@@ -131,7 +132,7 @@ Un libro `Tienda_Ropa_Apellido_Nombre.xlsx` con:
 - Al menos cuatro tablas dinámicas con gráficas y segmentaciones.
 - Modelo de Power Pivot con relaciones, calendario y medidas.
 - Dashboard de una pantalla.
-- Caja sin macros con listas dependientes en `R4:W8` y líneas calculadas en `A9:P13`.
+- Caja legacy con selección de producto en `E9:E13`, cantidades en `F9:F13` y líneas calculadas en `A9:P13`.
 
 ---
 
@@ -152,8 +153,8 @@ Conviene confirmarlos en el laboratorio antes de empezar. Para el estado final c
 | Herramienta | Requisito | Si no está |
 |---|---|---|
 | Power Pivot | Excel para Windows, Microsoft 365 o Professional Plus; el complemento debe aparecer en la cinta | Trabajar con tablas dinámicas normales o compartir el modelo con un compañero |
-| `BUSCARX`, `FILTRAR`, `UNICOS` | Excel 2021 o Microsoft 365 | No se usan en la caja; usar `BUSCARV` o `INDICE` + `COINCIDIR`. `FILTRAR`/`UNICOS` son tema opcional |
-| Caja sin macros | Nombres definidos e `INDIRECTO` en cualquier Excel de escritorio | Revisar que los nombres de `02_Parametros` viajen en el archivo; no se necesita habilitar contenido |
+| `BUSCARX`, `FILTRAR`, `UNICOS` | Excel 2021 o Microsoft 365 | No los usa el entregable; usar `BUSCARV` o `INDICE` + `COINCIDIR`. El prototipo sí depende de `FILTRAR`/`UNICOS` |
+| Caja legacy | Cuatro nombres definidos y validación de `ListaProductosIDs` en cualquier Excel de escritorio | No se necesita habilitar contenido; revisar que los nombres viajen en el archivo |
 | Separador de funciones | Coma, según la configuración es-MX del paquete | No usar punto y coma en las fórmulas del material |
 | Pantalla | Resolución suficiente para ver el dashboard en una sola pantalla | Ajustar el zoom y probar el diseño antes de la clase |
 
