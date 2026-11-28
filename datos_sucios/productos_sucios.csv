@@ -1,0 +1,16 @@
+ID_PRODUCTO,NOMBRE,CATEGORÍA,MARCA,PRECIO_VENTA,PRECIO_COSTO
+P0001,PLAYERA NIÑA,Playera,Nike,150,80
+P0002,playera NIÑA,playera,Adidas,120,65
+P0003,Playera niña,Playera,Puma,135,70
+P0004,PANTALÓN CABALLERO,Pantalones,Reebok,200,110
+P0005,pantalón caballero,pantalones,Nike,180,95
+P0006,BLUSA MUJER,Blusas,H&M,95,50
+P0007,blusa mujer,blusas,Zara,85,45
+P0008,Vestido FORMAL,Vestidos,Quicksilver,300,150
+P0009,vestido formal,vestidos,Adidas,280,140
+P0010,ABRIGO CASUAL,Abrigos,Latex,450,220
+P0011,abrigo casual,abrigos,Puma,420,210
+P0012,Accesorio DEPORTIVO,Accesorios,Under Armour,60,30
+P0013,accesorio deportivo,accesorios,Reebok,55,28
+P0014,PLAYERA DEPORTIVA,Playera,Addidas,140,75
+P0015,playera deportiva,playera,PUMA,130,68

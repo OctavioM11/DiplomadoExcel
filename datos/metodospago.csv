@@ -1,0 +1,4 @@
+﻿IDMetodoPago,NombreMetodo,Activo
+MP01,Efectivo,Sí
+MP02,Tarjeta,Sí
+MP03,Transferencia,Sí

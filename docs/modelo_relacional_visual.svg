@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1000" viewBox="0 0 1320 1000" font-family="Arial, sans-serif">
+<style>
+.card{stroke-width:1.6} .hdrtext{fill:#fff;font-size:13px;font-weight:bold} .attr{font-size:11.5px;fill:#1C2833}
+.badge{font-size:9px;font-weight:bold;fill:#fff} .rel{stroke:#7F8C8D;stroke-width:1.8;fill:none}
+.cardinal{font-size:12px;font-weight:bold;fill:#34495E;stroke:#fff;stroke-width:3px;paint-order:stroke}
+.fklabel{font-size:10px;fill:#566573;font-style:italic;stroke:#fff;stroke-width:3px;paint-order:stroke}
+</style>
+<rect width="1320" height="1000" fill="#FFFFFF"/>
+<text x="40" y="45" font-size="23" font-weight="bold" fill="#1F4D78">Modelo relacional (3NF) — Tienda de ropa</text>
+<text x="40" y="68" font-size="12" fill="#566573">Modelo lógico operativo: una fila por línea en DetalleVentas · PK = llave primaria · FK = llave foránea</text>
+<rect x="820" y="34" width="16" height="16" rx="3" fill="#1F4D78"/>
+<text x="842" y="47" font-size="11" fill="#34495E">Catálogo</text>
+<rect x="970" y="34" width="16" height="16" rx="3" fill="#B85C00"/>
+<text x="992" y="47" font-size="11" fill="#34495E">Transacción</text>
+<rect x="1120" y="34" width="16" height="16" rx="3" fill="#A67C00"/>
+<text x="1142" y="47" font-size="11" fill="#34495E">Puente M:N</text>
+<g id="relaciones">
+<line class="rel" x1="290.0" y1="179.0" x2="350.0" y2="249.0"/>
+<text class="cardinal" x="299.6" y="185.2">1</text>
+<text class="cardinal" x="340.4" y="232.8">*</text>
+<text class="fklabel" x="320.0" y="208.0" text-anchor="middle">IDCategoria</text>
+<line class="rel" x1="290.0" y1="339.0" x2="350.0" y2="249.0"/>
+<text class="cardinal" x="299.6" y="319.6">1</text>
+<text class="cardinal" x="340.4" y="258.4">*</text>
+<text class="fklabel" x="320.0" y="288.0" text-anchor="middle">IDMarca</text>
+<line class="rel" x1="290.0" y1="519.0" x2="350.0" y2="529.0"/>
+<text class="cardinal" x="299.6" y="515.6">1</text>
+<text class="cardinal" x="340.4" y="522.4">*</text>
+<text class="fklabel" x="320.0" y="518.0" text-anchor="middle">IDTalla</text>
+<line class="rel" x1="290.0" y1="699.0" x2="350.0" y2="529.0"/>
+<text class="cardinal" x="299.6" y="666.8">1</text>
+<text class="cardinal" x="340.4" y="551.2">*</text>
+<text class="fklabel" x="320.0" y="608.0" text-anchor="middle">IDColor</text>
+<line class="rel" x1="475.0" y1="338.0" x2="475.0" y2="430.0"/>
+<text class="cardinal" x="475.0" y="347.7">1</text>
+<text class="cardinal" x="475.0" y="410.3">*</text>
+<text class="fklabel" x="475.0" y="378.0" text-anchor="middle">IDProducto</text>
+<line class="rel" x1="930.0" y1="219.0" x2="1010.0" y2="319.0"/>
+<text class="cardinal" x="942.8" y="230.0">1</text>
+<text class="cardinal" x="997.2" y="298.0">*</text>
+<text class="fklabel" x="970.0" y="263.0" text-anchor="middle">IDCliente</text>
+<line class="rel" x1="930.0" y1="459.0" x2="1010.0" y2="319.0"/>
+<text class="cardinal" x="942.8" y="431.6">1</text>
+<text class="cardinal" x="997.2" y="336.4">*</text>
+<text class="fklabel" x="970.0" y="383.0" text-anchor="middle">IDVendedor</text>
+<line class="rel" x1="930.0" y1="639.0" x2="1010.0" y2="319.0"/>
+<text class="cardinal" x="942.8" y="582.8">1</text>
+<text class="cardinal" x="997.2" y="365.2">*</text>
+<text class="fklabel" x="970.0" y="473.0" text-anchor="middle">IDMetodoPago</text>
+<line class="rel" x1="1135.0" y1="438.0" x2="1135.0" y2="600.0"/>
+<text class="cardinal" x="1135.0" y="458.9">1</text>
+<text class="cardinal" x="1135.0" y="569.1">*</text>
+<text class="fklabel" x="1135.0" y="513.0" text-anchor="middle">IDVenta</text>
+<polyline class="rel" points="290,879 310,879 310,100 660,100 660,219 680,219"/>
+<text class="cardinal" x="300" y="875">1</text>
+<text class="cardinal" x="660" y="215">*</text>
+<text class="fklabel" x="660" y="229" text-anchor="middle">IDTipoCliente</text>
+<polyline class="rel" points="475,628 475,962 1135,962 1135,798"/>
+<text class="cardinal" x="470" y="950">1</text>
+<text class="cardinal" x="1130" y="930">*</text>
+<text class="fklabel" x="1130" y="944" text-anchor="middle">IDVariante</text>
+</g>
+<g id="tablas">
+<g>
+<rect class="card" x="40" y="120" width="250" height="118" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="40" y="120" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="40" y="140" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="52" y="140">Categorias</text>
+<rect x="50" y="154" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="64" y="166" text-anchor="middle">PK</text>
+<text class="attr" x="86" y="166">IDCategoria</text>
+<text class="attr" x="86" y="186">NombreCategoria</text>
+<text class="attr" x="86" y="206">Orden</text>
+<text class="attr" x="86" y="226">Activo</text>
+</g>
+<g>
+<rect class="card" x="40" y="290" width="250" height="98" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="40" y="290" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="40" y="310" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="52" y="310">Marcas</text>
+<rect x="50" y="324" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="64" y="336" text-anchor="middle">PK</text>
+<text class="attr" x="86" y="336">IDMarca</text>
+<text class="attr" x="86" y="356">NombreMarca</text>
+<text class="attr" x="86" y="376">Activo</text>
+</g>
+<g>
+<rect class="card" x="40" y="450" width="250" height="138" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="40" y="450" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="40" y="470" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="52" y="470">Tallas</text>
+<rect x="50" y="484" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="64" y="496" text-anchor="middle">PK</text>
+<text class="attr" x="86" y="496">IDTalla</text>
+<text class="attr" x="86" y="516">NombreTalla</text>
+<text class="attr" x="86" y="536">TipoTalla</text>
+<text class="attr" x="86" y="556">Orden</text>
+<text class="attr" x="86" y="576">Activo</text>
+</g>
+<g>
+<rect class="card" x="40" y="640" width="250" height="118" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="40" y="640" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="40" y="660" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="52" y="660">Colores</text>
+<rect x="50" y="674" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="64" y="686" text-anchor="middle">PK</text>
+<text class="attr" x="86" y="686">IDColor</text>
+<text class="attr" x="86" y="706">NombreColor</text>
+<text class="attr" x="86" y="726">CodigoHex</text>
+<text class="attr" x="86" y="746">Activo</text>
+</g>
+<g>
+<rect class="card" x="40" y="820" width="250" height="118" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="40" y="820" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="40" y="840" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="52" y="840">TiposCliente</text>
+<rect x="50" y="854" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="64" y="866" text-anchor="middle">PK</text>
+<text class="attr" x="86" y="866">IDTipoCliente</text>
+<text class="attr" x="86" y="886">NombreTipoCliente</text>
+<text class="attr" x="86" y="906">DescuentoBase</text>
+<text class="attr" x="86" y="926">Activo</text>
+</g>
+<g>
+<rect class="card" x="350" y="160" width="250" height="178" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="350" y="160" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="350" y="180" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="362" y="180">Productos</text>
+<rect x="360" y="194" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="374" y="206" text-anchor="middle">PK</text>
+<text class="attr" x="396" y="206">IDProducto</text>
+<text class="attr" x="396" y="226">NombreProducto</text>
+<rect x="360" y="234" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="374" y="246" text-anchor="middle">FK</text>
+<text class="attr" x="396" y="246">IDCategoria</text>
+<rect x="360" y="254" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="374" y="266" text-anchor="middle">FK</text>
+<text class="attr" x="396" y="266">IDMarca</text>
+<text class="attr" x="396" y="286">Genero</text>
+<text class="attr" x="396" y="306">Descripcion</text>
+<text class="attr" x="396" y="326">Activo</text>
+</g>
+<g>
+<rect class="card" x="350" y="430" width="250" height="198" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="350" y="430" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="350" y="450" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="362" y="450">VariantesProducto</text>
+<rect x="360" y="464" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="374" y="476" text-anchor="middle">PK</text>
+<text class="attr" x="396" y="476">IDVariante</text>
+<rect x="360" y="484" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="374" y="496" text-anchor="middle">FK</text>
+<text class="attr" x="396" y="496">IDProducto</text>
+<rect x="360" y="504" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="374" y="516" text-anchor="middle">FK</text>
+<text class="attr" x="396" y="516">IDTalla</text>
+<rect x="360" y="524" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="374" y="536" text-anchor="middle">FK</text>
+<text class="attr" x="396" y="536">IDColor</text>
+<text class="attr" x="396" y="556">CodigoBarras</text>
+<text class="attr" x="396" y="576">PrecioCosto</text>
+<text class="attr" x="396" y="596">PrecioVenta</text>
+<text class="attr" x="396" y="616">Activo</text>
+</g>
+<g>
+<rect class="card" x="680" y="120" width="250" height="198" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="680" y="120" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="680" y="140" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="692" y="140">Clientes</text>
+<rect x="690" y="154" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="704" y="166" text-anchor="middle">PK</text>
+<text class="attr" x="726" y="166">IDCliente</text>
+<text class="attr" x="726" y="186">NombreCompleto</text>
+<rect x="690" y="194" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="704" y="206" text-anchor="middle">FK</text>
+<text class="attr" x="726" y="206">IDTipoCliente</text>
+<text class="attr" x="726" y="226">Genero</text>
+<text class="attr" x="726" y="246">Municipio</text>
+<text class="attr" x="726" y="266">Estado</text>
+<text class="attr" x="726" y="286">FechaAlta</text>
+<text class="attr" x="726" y="306">Activo</text>
+</g>
+<g>
+<rect class="card" x="680" y="390" width="250" height="138" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="680" y="390" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="680" y="410" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="692" y="410">Vendedores</text>
+<rect x="690" y="424" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="704" y="436" text-anchor="middle">PK</text>
+<text class="attr" x="726" y="436">IDVendedor</text>
+<text class="attr" x="726" y="456">NombreVendedor</text>
+<text class="attr" x="726" y="476">Turno</text>
+<text class="attr" x="726" y="496">FechaIngreso</text>
+<text class="attr" x="726" y="516">Activo</text>
+</g>
+<g>
+<rect class="card" x="680" y="590" width="250" height="98" rx="8" fill="#E8F1FB" stroke="#1F4D78"/>
+<rect x="680" y="590" width="250" height="30" rx="8" fill="#1F4D78"/>
+<rect x="680" y="610" width="250" height="10" fill="#1F4D78"/>
+<text class="hdrtext" x="692" y="610">MetodosPago</text>
+<rect x="690" y="624" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="704" y="636" text-anchor="middle">PK</text>
+<text class="attr" x="726" y="636">IDMetodoPago</text>
+<text class="attr" x="726" y="656">NombreMetodo</text>
+<text class="attr" x="726" y="676">Activo</text>
+</g>
+<g>
+<rect class="card" x="1010" y="200" width="250" height="238" rx="8" fill="#FFF1E6" stroke="#B85C00"/>
+<rect x="1010" y="200" width="250" height="30" rx="8" fill="#B85C00"/>
+<rect x="1010" y="220" width="250" height="10" fill="#B85C00"/>
+<text class="hdrtext" x="1022" y="220">Ventas</text>
+<rect x="1020" y="234" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="1034" y="246" text-anchor="middle">PK</text>
+<text class="attr" x="1056" y="246">IDVenta</text>
+<text class="attr" x="1056" y="266">Fecha</text>
+<text class="attr" x="1056" y="286">Hora</text>
+<rect x="1020" y="294" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="1034" y="306" text-anchor="middle">FK</text>
+<text class="attr" x="1056" y="306">IDCliente</text>
+<rect x="1020" y="314" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="1034" y="326" text-anchor="middle">FK</text>
+<text class="attr" x="1056" y="326">IDVendedor</text>
+<rect x="1020" y="334" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="1034" y="346" text-anchor="middle">FK</text>
+<text class="attr" x="1056" y="346">IDMetodoPago</text>
+<text class="attr" x="1056" y="366">Subtotal</text>
+<text class="attr" x="1056" y="386">DescuentoTotal</text>
+<text class="attr" x="1056" y="406">Total</text>
+<text class="attr" x="1056" y="426">Estado</text>
+</g>
+<g>
+<rect class="card" x="1010" y="600" width="250" height="198" rx="8" fill="#FFF8E1" stroke="#A67C00"/>
+<rect x="1010" y="600" width="250" height="30" rx="8" fill="#A67C00"/>
+<rect x="1010" y="620" width="250" height="10" fill="#A67C00"/>
+<text class="hdrtext" x="1022" y="620">DetalleVentas</text>
+<rect x="1020" y="634" width="28" height="16" rx="3" fill="#C0392B"/>
+<text class="badge" x="1034" y="646" text-anchor="middle">PK</text>
+<text class="attr" x="1056" y="646">IDDetalleVenta</text>
+<rect x="1020" y="654" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="1034" y="666" text-anchor="middle">FK</text>
+<text class="attr" x="1056" y="666">IDVenta</text>
+<rect x="1020" y="674" width="28" height="16" rx="3" fill="#1F4D78"/>
+<text class="badge" x="1034" y="686" text-anchor="middle">FK</text>
+<text class="attr" x="1056" y="686">IDVariante</text>
+<text class="attr" x="1056" y="706">Cantidad</text>
+<text class="attr" x="1056" y="726">PrecioUnitario (foto)</text>
+<text class="attr" x="1056" y="746">DescuentoLinea</text>
+<text class="attr" x="1056" y="766">Importe</text>
+<text class="attr" x="1056" y="786">CostoUnitario (foto)</text>
+</g>
+</g>
+<rect x="40" y="950" width="1240" height="38" rx="6" fill="#FFF1E6" stroke="#B85C00"/>
+<text x="52" y="967" font-size="12" font-weight="bold" fill="#B85C00">Modelo 3NF de referencia: diseño para explicar entidades, llaves y normalización.</text>
+<text x="52" y="982" font-size="11" fill="#34495E">El paquete entregable en datos/*.csv implementa el modelo estrella; atributos secundarios omitidos para legibilidad.</text>
+</svg>

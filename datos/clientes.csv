@@ -1,0 +1,62 @@
+﻿IDCliente,NombreCompleto,TipoCliente,Genero,Municipio,Estado,FechaAlta,Activo
+C000,Público general,Público general,No especificado,,,2025-01-01,Sí
+C001,Óscar Sánchez Gómez,Público general,Caballero,Chiautla,México,2023-01-23,Sí
+C002,Óscar Pérez Gómez,Público general,Dama,Atenco,México,2023-12-28,Sí
+C003,Ximena López Jiménez,Frecuente,Dama,Chiautla,México,2023-01-20,Sí
+C004,Óscar Castillo Jiménez,Público general,No especificado,Atenco,México,2023-01-09,Sí
+C005,Pablo Ramírez Romero,Público general,Dama,Chiconcuac,México,2024-07-10,Sí
+C006,Javier Morales Sánchez,Público general,Caballero,Atenco,México,2023-03-16,Sí
+C007,Mariana Torres Morales,Público general,Caballero,Atenco,México,2024-10-14,Sí
+C008,Mariana Hernández Martínez,Público general,Dama,Atenco,México,2023-08-16,Sí
+C009,Natalia Gómez Sánchez,Frecuente,Caballero,Chiautla,México,2024-03-11,Sí
+C010,Ximena Flores Díaz,Público general,Caballero,Chiconcuac,México,2023-11-20,Sí
+C011,José Reyes Martínez,Público general,Caballero,Texcoco,México,2024-11-15,Sí
+C012,Paola Ramírez Flores,Público general,Dama,Chiconcuac,México,2024-12-11,Sí
+C013,Valeria Vargas Vargas,Frecuente,Caballero,Texcoco,México,2023-12-11,Sí
+C014,Jorge López Romero,Frecuente,Dama,Chiconcuac,México,2023-05-04,Sí
+C015,Andrés Mendoza Hernández,Frecuente,Caballero,Chiconcuac,México,2024-07-23,Sí
+C016,Carlos Torres García,Público general,Caballero,Atenco,México,2024-05-16,Sí
+C017,Diego López García,Público general,Caballero,Atenco,México,2023-08-06,Sí
+C018,Mariana Morales López,Frecuente,Dama,Chiconcuac,México,2023-05-08,Sí
+C019,Sofía Ruiz Gómez,Público general,Dama,Atenco,México,2024-08-27,Sí
+C020,Regina Jiménez Torres,Público general,Caballero,Chiautla,México,2023-02-03,Sí
+C021,Raúl García Torres,Público general,Dama,Texcoco,México,2023-03-01,Sí
+C022,Pablo García Cruz,Público general,Caballero,Texcoco,México,2024-02-22,Sí
+C023,Ximena López Castillo,Público general,Dama,Atenco,México,2023-12-28,Sí
+C024,Andrés Mendoza Díaz,Público general,Dama,Atenco,México,2024-10-09,Sí
+C025,Daniela Jiménez Morales,Público general,Dama,Chiconcuac,México,2023-01-04,Sí
+C026,Héctor Cruz Morales,Público general,No especificado,Chiautla,México,2024-10-22,Sí
+C027,Luis Ramírez Romero,Público general,Dama,Chiconcuac,México,2025-02-17,Sí
+C028,Gabriela Castillo Pérez,Público general,Caballero,Chiautla,México,2023-12-08,Sí
+C029,Camila Cruz Morales,Público general,Caballero,Atenco,México,2023-03-28,Sí
+C030,Alejandra Vargas Martínez,Público general,Caballero,Chiconcuac,México,2023-03-17,Sí
+C031,Carlos Ruiz Morales,Público general,Caballero,Texcoco,México,2024-11-25,Sí
+C032,Pablo Flores Reyes,Público general,Caballero,Texcoco,México,2025-02-01,Sí
+C033,Gabriela Flores Gómez,Mayoreo,Dama,Chiconcuac,México,2024-02-09,Sí
+C034,Camila Reyes Torres,Frecuente,Caballero,Atenco,México,2025-01-12,Sí
+C035,Emilio Mendoza Pérez,Frecuente,Caballero,Chiautla,México,2023-07-17,Sí
+C036,Camila Reyes Castillo,Público general,Dama,Chiconcuac,México,2024-12-07,Sí
+C037,Alejandra Mendoza Castillo,Público general,Dama,Chiconcuac,México,2025-02-25,Sí
+C038,Diego Vargas García,Frecuente,Caballero,Texcoco,México,2024-11-02,Sí
+C039,José García Romero,Frecuente,Caballero,Texcoco,México,2024-07-21,Sí
+C040,Camila García Reyes,Frecuente,Dama,Chiautla,México,2023-07-23,Sí
+C041,Diego Pérez Cruz,Mayoreo,Dama,Texcoco,México,2024-04-22,Sí
+C042,Fernanda Flores Díaz,Público general,Dama,Chiconcuac,México,2023-08-11,Sí
+C043,Sergio Romero Flores,Público general,Dama,Chiautla,México,2023-03-30,Sí
+C044,Emilio Sánchez López,Público general,Dama,Texcoco,México,2024-03-06,Sí
+C045,Regina García Romero,Frecuente,No especificado,Texcoco,México,2023-05-22,Sí
+C046,Paola Díaz Romero,Mayoreo,Caballero,Texcoco,México,2024-02-06,Sí
+C047,Ximena Vargas Gómez,Público general,Dama,Chiautla,México,2024-04-14,Sí
+C048,Regina Cruz Romero,Frecuente,Dama,Texcoco,México,2023-01-13,Sí
+C049,Ana Ramírez Castillo,Público general,Dama,Texcoco,México,2024-06-16,Sí
+C050,Sofía Martínez Morales,Frecuente,Dama,Texcoco,México,2024-07-12,Sí
+C051,Natalia Castillo Morales,Público general,Dama,Atenco,México,2024-04-09,Sí
+C052,Ximena Reyes Martínez,Público general,Dama,Chiconcuac,México,2025-02-02,Sí
+C053,Javier López García,Público general,Caballero,Chiconcuac,México,2024-09-02,Sí
+C054,Pablo López Vargas,Frecuente,Dama,Chiautla,México,2023-02-13,Sí
+C055,Jorge Mendoza Jiménez,Frecuente,Dama,Chiconcuac,México,2024-04-01,Sí
+C056,Sofía Gómez Hernández,Frecuente,Dama,Texcoco,México,2023-06-17,Sí
+C057,Pablo Gómez Reyes,Frecuente,Dama,Chiconcuac,México,2023-07-13,Sí
+C058,Diego Flores Reyes,Público general,Caballero,Chiautla,México,2024-04-14,Sí
+C059,Mariana Romero Jiménez,Frecuente,Caballero,Chiconcuac,México,2023-01-20,Sí
+C060,Valeria Martínez Sánchez,Público general,Caballero,Chiconcuac,México,2024-11-06,Sí

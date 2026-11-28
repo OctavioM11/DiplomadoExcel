@@ -1,0 +1,11 @@
+ID_CLIENTE,NOMBRE,TELEFONO,EMAIL,TIPO_CLIENTE
+C001,MARIA GONZALEZ,5512345678,maria.g@example.com,FR
+C002,luis perez,5598765432,luis.p@example.com,MA
+C003,SOFIA RODRIGUEZ,5578901234,sofia.r@example.com,PG
+C004,  juan   castro,5555555555,juan.c@example.com,FR
+C005,Patricia LÓPEZ,5544444444,patricia.l@example.com,MA
+C006,miguel ángel,5533333333,miguel.a@example.com,PG
+C007,Laura GutIerrez,5522222222,laura.g@example.com,FR
+C008, CARLOS ,5511111111,carlos@example.com,MA
+C009,Ana Martínez,5599998887,ana.m@example.com,PG
+C010,RODRIGO SÁNCHEZ,5588776655,rodrigo.s@example.com,MA

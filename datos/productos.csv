@@ -1,0 +1,81 @@
+﻿IDProducto,NombreProducto,IDCategoria,IDGenero,Talla,OrdenTalla,Color,Marca,PrecioCosto,PrecioVenta,Activo
+P0001,Playera básica cuello redondo,C01,G03,S,2,Negro,Básica,80,199,Sí
+P0002,Playera básica cuello redondo,C01,G03,M,3,Negro,Básica,80,199,Sí
+P0003,Playera básica cuello redondo,C01,G03,L,4,Negro,Básica,80,199,Sí
+P0004,Playera básica cuello redondo,C01,G03,XL,5,Blanco,Básica,80,199,Sí
+P0005,Playera estampada,C01,G03,S,2,Azul,Urbana,95,249,Sí
+P0006,Playera estampada,C01,G03,M,3,Azul,Urbana,95,249,Sí
+P0007,Playera estampada,C01,G03,L,4,Azul,Urbana,95,249,Sí
+P0008,Playera estampada,C01,G03,XL,5,Rosa,Urbana,95,249,Sí
+P0009,Blusa manga larga,C02,G01,S,2,Rosa,Urbana,120,299,Sí
+P0010,Blusa manga larga,C02,G01,M,3,Rosa,Urbana,120,299,Sí
+P0011,Blusa manga larga,C02,G01,L,4,Rosa,Urbana,120,299,Sí
+P0012,Blusa manga larga,C02,G01,XL,5,Blanco,Urbana,120,299,Sí
+P0013,Blusa campesina,C02,G01,S,2,Beige,Básica,110,279,Sí
+P0014,Blusa campesina,C02,G01,M,3,Beige,Básica,110,279,Sí
+P0015,Blusa campesina,C02,G01,L,4,Beige,Básica,110,279,Sí
+P0016,Blusa campesina,C02,G01,XL,5,Verde,Básica,110,279,Sí
+P0017,Pantalón recto,C03,G02,30,8,Azul,Urbana,250,499,Sí
+P0018,Pantalón recto,C03,G02,32,9,Azul,Urbana,250,499,Sí
+P0019,Pantalón recto,C03,G02,34,10,Azul,Urbana,250,499,Sí
+P0020,Pantalón recto,C03,G02,36,11,Negro,Urbana,250,499,Sí
+P0021,Pantalón mezclilla,C03,G02,30,8,Azul,Básica,280,549,Sí
+P0022,Pantalón mezclilla,C03,G02,32,9,Azul,Básica,280,549,Sí
+P0023,Pantalón mezclilla,C03,G02,34,10,Azul,Básica,280,549,Sí
+P0024,Pantalón mezclilla,C03,G02,36,11,Azul,Básica,280,549,Sí
+P0025,Vestido casual,C04,G01,S,2,Beige,Elegante,300,699,Sí
+P0026,Vestido casual,C04,G01,M,3,Beige,Elegante,300,699,Sí
+P0027,Vestido casual,C04,G01,L,4,Beige,Elegante,300,699,Sí
+P0028,Vestido casual,C04,G01,XL,5,Rosa,Elegante,300,699,Sí
+P0029,Vestido de fiesta,C04,G01,S,2,Negro,Elegante,450,999,Sí
+P0030,Vestido de fiesta,C04,G01,M,3,Negro,Elegante,450,999,Sí
+P0031,Vestido de fiesta,C04,G01,L,4,Negro,Elegante,450,999,Sí
+P0032,Vestido de fiesta,C04,G01,XL,5,Rojo,Elegante,450,999,Sí
+P0033,Abrigo largo,C05,G01,S,2,Negro,Elegante,550,1199,Sí
+P0034,Abrigo largo,C05,G01,M,3,Negro,Elegante,550,1199,Sí
+P0035,Abrigo largo,C05,G01,L,4,Negro,Elegante,550,1199,Sí
+P0036,Abrigo largo,C05,G01,XL,5,Beige,Elegante,550,1199,Sí
+P0037,Chamarra deportiva,C05,G03,S,2,Azul,Urbana,400,899,Sí
+P0038,Chamarra deportiva,C05,G03,M,3,Azul,Urbana,400,899,Sí
+P0039,Chamarra deportiva,C05,G03,L,4,Azul,Urbana,400,899,Sí
+P0040,Chamarra deportiva,C05,G03,XL,5,Negro,Urbana,400,899,Sí
+P0041,Sudadera con capucha,C05,G03,S,2,Verde,Urbana,220,499,Sí
+P0042,Sudadera con capucha,C05,G03,M,3,Verde,Urbana,220,499,Sí
+P0043,Sudadera con capucha,C05,G03,L,4,Verde,Urbana,220,499,Sí
+P0044,Sudadera con capucha,C05,G03,XL,5,Negro,Urbana,220,499,Sí
+P0045,Camisa de vestir,C01,G02,S,2,Blanco,Elegante,180,399,Sí
+P0046,Camisa de vestir,C01,G02,M,3,Blanco,Elegante,180,399,Sí
+P0047,Camisa de vestir,C01,G02,L,4,Blanco,Elegante,180,399,Sí
+P0048,Camisa de vestir,C01,G02,XL,5,Azul,Elegante,180,399,Sí
+P0049,Polo,C01,G02,S,2,Negro,Básica,150,349,Sí
+P0050,Polo,C01,G02,M,3,Negro,Básica,150,349,Sí
+P0051,Polo,C01,G02,L,4,Negro,Básica,150,349,Sí
+P0052,Polo,C01,G02,XL,5,Blanco,Básica,150,349,Sí
+P0053,Short deportivo,C03,G03,30,8,Negro,Urbana,120,279,Sí
+P0054,Short deportivo,C03,G03,32,9,Negro,Urbana,120,279,Sí
+P0055,Short deportivo,C03,G03,34,10,Negro,Urbana,120,279,Sí
+P0056,Short deportivo,C03,G03,36,11,Azul,Urbana,120,279,Sí
+P0057,Leggings,C03,G01,S,2,Negro,Básica,100,249,Sí
+P0058,Leggings,C03,G01,M,3,Negro,Básica,100,249,Sí
+P0059,Leggings,C03,G01,L,4,Negro,Básica,100,249,Sí
+P0060,Leggings,C03,G01,XL,5,Rosa,Básica,100,249,Sí
+P0061,Bufanda,C06,G03,M,3,Beige,Elegante,60,149,Sí
+P0062,Bufanda,C06,G03,M,3,Rojo,Elegante,60,149,Sí
+P0063,Bufanda,C06,G03,M,3,Negro,Elegante,60,149,Sí
+P0064,Bufanda,C06,G03,M,3,Verde,Elegante,60,149,Sí
+P0065,Gorra,C06,G03,M,3,Negro,Urbana,50,129,Sí
+P0066,Gorra,C06,G03,M,3,Azul,Urbana,50,129,Sí
+P0067,Gorra,C06,G03,M,3,Blanco,Urbana,50,129,Sí
+P0068,Gorra,C06,G03,M,3,Rojo,Urbana,50,129,Sí
+P0069,Cinturón,C06,G02,M,3,Negro,Elegante,80,199,Sí
+P0070,Cinturón,C06,G02,M,3,Beige,Elegante,80,199,Sí
+P0071,Cinturón,C06,G02,M,3,Azul,Elegante,80,199,Sí
+P0072,Cinturón,C06,G02,M,3,Rojo,Elegante,80,199,Sí
+P0073,Conjunto infantil,C01,G04,4,14,Azul,Infantil,90,199,Sí
+P0074,Conjunto infantil,C01,G04,6,15,Azul,Infantil,90,199,Sí
+P0075,Conjunto infantil,C01,G04,8,16,Azul,Infantil,90,199,Sí
+P0076,Conjunto infantil,C01,G04,10,17,Verde,Infantil,90,199,Sí
+P0077,Vestido infantil,C04,G05,4,14,Rosa,Infantil,150,349,Sí
+P0078,Vestido infantil,C04,G05,6,15,Rosa,Infantil,150,349,Sí
+P0079,Vestido infantil,C04,G05,8,16,Rosa,Infantil,150,349,Sí
+P0080,Vestido infantil,C04,G05,10,17,Blanco,Infantil,150,349,Sí
