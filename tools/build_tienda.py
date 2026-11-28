@@ -2,11 +2,9 @@ import csv
 import os
 import random
 import datetime as dt
-import unicodedata
-from collections import defaultdict, OrderedDict
+from collections import defaultdict
 
 import xlsxwriter
-from xlsxwriter.utility import xl_col_to_name
 
 random.seed(20251111)
 
@@ -33,20 +31,6 @@ COLORES = ["Negro", "Blanco", "Azul", "Rosa", "Beige", "Verde", "Rojo"]
 CAT_ID = {cat: f"C{i + 1:02d}" for i, cat in enumerate(CATEGORIAS)}
 GEN_ID = {gen: f"G{i + 1:02d}" for i, gen in enumerate(GENEROS)}
 
-
-def slug(text):
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
-    return text.replace(" ", "_")
-
-
-def unique(values):
-    seen = set()
-    result = []
-    for value in values:
-        if value not in seen:
-            seen.add(value)
-            result.append(value)
-    return result
 
 TALLAS = [
     ("XS", 1), ("S", 2), ("M", 3), ("L", 4), ("XL", 5), ("XXL", 6),
@@ -452,15 +436,15 @@ ws.write("B9", "Mapa de hojas", F_SECTION)
 index_rows = [
     ("00_Inicio", "Portada, instrucciones y este índice."),
     ("01_Diccionario", "Tablas, columnas, tipos y reglas."),
-    ("02_Parametros", "Descuentos, catálogos maestros y listas dependientes (oculta)."),
-    ("03_Productos", "Catálogo de 80 SKU con IDCategoria e IDGenero."),
+    ("02_Parametros", "Descuentos y valores de apoyo (oculta)."),
+    ("03_Productos", "Catálogo de 80 SKU."),
     ("04_Clientes", "Catálogo de 61 clientes."),
     ("05_Vendedores", "Catálogo de 6 vendedores."),
     ("06_MetodosPago", "Efectivo, tarjeta y transferencia."),
     ("07_Calendario", "Calendario completo de 2025."),
     ("08_Ventas", "3,000 líneas / 1,200 tickets (oculta)."),
     ("09_Calculos", "Columnas de apoyo y medidas (oculta)."),
-    ("10_Caja", "Ticket sin VBA: captura en cascada y 5 líneas calculadas."),
+    ("10_Caja", "Captura de un ticket y macros."),
     ("11_Analisis", "Resúmenes y gráficas."),
     ("12_Modelo", "Tablas del modelo, relaciones y medidas."),
     ("13_Dashboard", "Tablero ejecutivo."),
@@ -475,10 +459,10 @@ for sheet_name, desc in index_rows:
 ws.write("B28", "Cómo probar la caja", F_SECTION)
 steps = [
     "1. Ve a 10_Caja.",
-    "2. En R4:W8 elige categoría → género → producto → talla → color y cantidad. Hay tres líneas de ejemplo.",
-    "3. El ID en X, las cinco líneas de A:P, precio, descuento e importe se calculan solos; elige vendedor, cliente y método en el encabezado.",
-    "4. Pasa las líneas no vacías a 08_Ventas con Pegado especial → Valores.",
-    "5. Recalcula con F9 y revisa 13_Dashboard.",
+    "2. Elige un producto en la columna E y una cantidad en F. Hay tres líneas precargadas de ejemplo.",
+    "3. Elige vendedor, cliente y método de pago en el encabezado.",
+    "4. Presiona el botón Cobrar ticket. La macro agrega las cinco líneas a 08_Ventas y limpia la caja.",
+    "5. Presiona Actualizar tablero y revisa 13_Dashboard.",
 ]
 for i, s in enumerate(steps):
     ws.merge_range(28 + i, 1, 28 + i, 7, s, F_WRAP)
@@ -528,7 +512,7 @@ dic = [
     ("Ventas", "Descuento", "Porcentaje", "0 a 15%."),
     ("Ventas", "Importe", "Moneda", "Cantidad * PrecioUnitario * (1 - Descuento)."),
     ("Ventas", "CostoUnitario", "Moneda", "Foto del costo al momento de la venta."),
-    ("Caja", "N9:N13", "Rango", "Lista de nombres de producto; E9:E13 calcula el ID."),
+    ("Caja", "A9:K13", "Rango", "Bloque de cinco líneas que copia la macro CobrarTicket."),
     ("Caja", "I15", "Moneda", "Total del ticket: suma de importes."),
 ]
 for i, row_data in enumerate(dic, start=4):
@@ -550,7 +534,7 @@ ws.set_column("B:B", 14)
 ws.set_column("C:C", 50)
 ws.set_column("D:D", 34)
 ws.write("A1", "Parámetros del negocio", F_TITLE)
-ws.merge_range("A2:C2", "Valores de apoyo para fórmulas y listas. Hoja oculta en la versión final.", F_SUBTITLE)
+ws.merge_range("A2:C2", "Valores de apoyo para fórmulas y macros. Hoja oculta en la versión final.", F_SUBTITLE)
 ws.write_row(3, 0, ["Parametro", "Valor", "Descripcion"], F_HEADER)
 params = [
     ("IVA", 0, "Impuesto simplificado. En el curso se explica, pero no se aplica."),
@@ -574,63 +558,6 @@ ws.add_table(10, 0, 10 + len(TIPOS_CLIENTE), 1, {
     "style": "Table Style Medium 2",
     "columns": [{"header": h} for h in ["TipoCliente", "Descuento"]],
 })
-nombres_unicos = unique(p["NombreProducto"] for p in productos)
-ws.write("F1", "NombreProducto", F_HEADER)
-for i, nombre in enumerate(nombres_unicos, start=1):
-    ws.write(i, 5, nombre)
-
-ws.write_row(16, 0, ["IDCategoria", "Categoria"], F_HEADER)
-for i, cat in enumerate(CATEGORIAS, start=17):
-    ws.write(i, 0, CAT_ID[cat])
-    ws.write(i, 1, cat)
-ws.add_table(16, 0, 16 + len(CATEGORIAS), 1, {
-    "name": "Categorias",
-    "style": "Table Style Medium 2",
-    "columns": [{"header": h} for h in ["IDCategoria", "Categoria"]],
-})
-
-ws.write_row(16, 3, ["IDGenero", "Genero"], F_HEADER)
-for i, gen in enumerate(GENEROS, start=17):
-    ws.write(i, 3, GEN_ID[gen])
-    ws.write(i, 4, gen)
-ws.add_table(16, 3, 16 + len(GENEROS), 4, {
-    "name": "Generos",
-    "style": "Table Style Medium 2",
-    "columns": [{"header": h} for h in ["IDGenero", "Genero"]],
-})
-
-list_defs = OrderedDict()
-for cat in CATEGORIAS:
-    list_defs[f"Gen_{slug(cat)}"] = unique(
-        p["Genero"] for p in productos if p["Categoria"] == cat
-    )
-for cat, gen in unique((p["Categoria"], p["Genero"]) for p in productos):
-    list_defs[f"Prod_{slug(cat)}_{slug(gen)}"] = unique(
-        p["NombreProducto"] for p in productos
-        if p["Categoria"] == cat and p["Genero"] == gen
-    )
-for nombre in nombres_unicos:
-    list_defs[f"Talla_{slug(nombre)}"] = unique(
-        p["Talla"] for p in productos if p["NombreProducto"] == nombre
-    )
-for nombre, talla in unique((p["NombreProducto"], p["Talla"]) for p in productos):
-    list_defs[f"Color_{slug(nombre)}_{slug(talla)}"] = unique(
-        p["Color"] for p in productos
-        if p["NombreProducto"] == nombre and p["Talla"] == talla
-    )
-
-helper_col = 6
-for name, values in list_defs.items():
-    col_letter = xl_col_to_name(helper_col)
-    ws.write(0, helper_col, name, F_HEADER)
-    for i, value in enumerate(values, start=1):
-        ws.write(i, helper_col, value)
-    workbook.define_name(
-        name,
-        f"='02_Parametros'!${col_letter}$2:${col_letter}${len(values) + 1}",
-    )
-    helper_col += 1
-
 ws.hide()
 
 # ---------------------------------------------------------------------------
@@ -643,21 +570,17 @@ ws.set_column("B:B", 34)
 ws.set_column("C:H", 12)
 ws.set_column("I:J", 12)
 ws.set_column("K:K", 9)
-ws.set_column("L:M", 14)
-ws.set_column("N:N", 40)
 headers = [
-    "IDProducto", "NombreProducto", "IDCategoria", "IDGenero", "Talla",
+    "IDProducto", "NombreProducto", "Categoria", "Genero", "Talla",
     "OrdenTalla", "Color", "Marca", "PrecioCosto", "PrecioVenta", "Activo",
-    "Categoria", "Genero", "Clave",
 ]
 for j, h in enumerate(headers):
     ws.write(0, j, h, F_HEADER)
 for i, p in enumerate(productos, start=1):
-    excel_row = i + 1
     ws.write(i, 0, p["IDProducto"])
     ws.write(i, 1, p["NombreProducto"])
-    ws.write(i, 2, p["IDCategoria"])
-    ws.write(i, 3, p["IDGenero"])
+    ws.write(i, 2, p["Categoria"])
+    ws.write(i, 3, p["Genero"])
     ws.write(i, 4, p["Talla"])
     ws.write(i, 5, p["OrdenTalla"])
     ws.write(i, 6, p["Color"])
@@ -665,17 +588,6 @@ for i, p in enumerate(productos, start=1):
     ws.write(i, 8, p["PrecioCosto"], F_CURRENCY)
     ws.write(i, 9, p["PrecioVenta"], F_CURRENCY)
     ws.write(i, 10, p["Activo"])
-    ws.write_formula(
-        i, 11,
-        f'=IFERROR(VLOOKUP(C{excel_row},\'02_Parametros\'!$A$18:$B$23,2,FALSE),"")',
-        None, p["Categoria"],
-    )
-    ws.write_formula(
-        i, 12,
-        f'=IFERROR(VLOOKUP(D{excel_row},\'02_Parametros\'!$D$18:$E$22,2,FALSE),"")',
-        None, p["Genero"],
-    )
-    ws.write(i, 13, f'{p["NombreProducto"]}|{p["Talla"]}|{p["Color"]}')
 ws.add_table(0, 0, len(productos), len(headers) - 1, {
     "name": "Productos",
     "style": "Table Style Medium 9",
@@ -926,89 +838,57 @@ ws.write("A6", "Método", F_LABEL)
 ws.write("B6", "Efectivo", F_INPUT)
 ws.write_formula("C6", '=IFERROR(INDEX(\'06_MetodosPago\'!$A$2:$A$4,MATCH(B6,\'06_MetodosPago\'!$B$2:$B$4,0)),"MP01")', None, "MP01")
 
-headers = ["IDVenta", "Fecha", "IDCliente", "IDVendedor", "IDProducto", "Cantidad", "PrecioUnitario", "Descuento", "Importe", "IDMetodoPago", "CostoUnitario", "CostoTotal", "Utilidad", "NombreProducto", "Talla", "Color"]
+headers = ["IDVenta", "Fecha", "IDCliente", "IDVendedor", "IDProducto", "Cantidad", "PrecioUnitario", "Descuento", "Importe", "IDMetodoPago", "CostoUnitario", "CostoTotal", "Utilidad", "Producto", "Talla", "Color"]
 for j, h in enumerate(headers):
     ws.write(7, j, h, F_HEADER)
 
-ws.set_column("R:R", 14)
-ws.set_column("S:S", 13)
-ws.set_column("T:T", 34)
-ws.set_column("U:V", 12)
-ws.set_column("W:W", 11)
-ws.set_column("X:X", 13)
-ws.set_column("Y:Y", 14)
-ws.merge_range("R2:Y2", "Captura rápida — sin macros", F_SECTION)
-form_headers = ["Categoria", "Genero", "Producto", "Talla", "Color", "Cantidad", "IDProducto", "Importe"]
-for j, h in enumerate(form_headers):
-    ws.write(2, 17 + j, h, F_HEADER)
-
 sample_lines = [
-    ("Playera básica cuello redondo", "P0001", 1, 199.0, 80.0, "S", "Negro"),
-    ("Pantalón recto", "P0017", 1, 499.0, 250.0, "30", "Azul"),
-    ("Bufanda", "P0061", 2, 149.0, 60.0, "M", "Beige"),
+    ("P0001", 1, 199.0, 80.0),
+    ("P0017", 1, 499.0, 250.0),
+    ("P0061", 2, 149.0, 60.0),
 ]
-sample_captures = []
-for nombre, prod_id, qty, price, cost, talla, color in sample_lines:
-    prod = producto_por_id[prod_id]
-    sample_captures.append((prod["Categoria"], prod["Genero"], nombre, talla, color, qty, prod_id, round(qty * price, 2)))
 
-id_formula = '=IF(OR($T{er}="",$U{er}="",$V{er}=""),"",IFERROR(INDEX(\'03_Productos\'!$A$2:$A$81,MATCH($T{er}&"|"&$U{er}&"|"&$V{er},\'03_Productos\'!$N$2:$N$81,0)),""))'
-import_formula = '=IF($X{er}="","",IF($W{er}="","",$W{er}*IFERROR(VLOOKUP($X{er},\'03_Productos\'!$A$2:$N$81,10,FALSE),0)*(1-IFERROR(VLOOKUP($D$5,\'02_Parametros\'!$A$11:$B$14,2,FALSE),0))))'
-for k in range(5):
-    cap = 4 + k
-    if k < len(sample_captures):
-        cat, gen, nombre, talla, color, qty, prod_id, importe = sample_captures[k]
-        ws.write(f"R{cap}", cat, F_INPUT)
-        ws.write(f"S{cap}", gen, F_INPUT)
-        ws.write(f"T{cap}", nombre, F_INPUT)
-        ws.write(f"U{cap}", talla, F_INPUT)
-        ws.write(f"V{cap}", color, F_INPUT)
-        ws.write_number(f"W{cap}", qty, F_INPUT)
-        ws.write_formula(f"X{cap}", id_formula.format(er=cap), None, prod_id)
-        ws.write_formula(f"Y{cap}", import_formula.format(er=cap), F_CURRENCY, importe)
-    else:
-        for col in "RSTUV":
-            ws.write(f"{col}{cap}", "", F_INPUT)
-        ws.write(f"W{cap}", "", F_INPUT)
-        ws.write_formula(f"X{cap}", id_formula.format(er=cap), None, "")
-        ws.write_formula(f"Y{cap}", import_formula.format(er=cap), F_CURRENCY, "")
-
-formula_id = '=IF($X{cap}="","",$X{cap})'
-formula_qty = '=IF($X{cap}="","",$W{cap})'
-formula_price = '=IF($E{r}="","",IFERROR(VLOOKUP($E{r},\'03_Productos\'!$A$2:$N$81,10,FALSE),0))'
+formula_price = '=IF($E{r}="","",IFERROR(VLOOKUP($E{r},\'03_Productos\'!$A$2:$K$81,10,FALSE),0))'
 formula_discount = '=IF($E{r}="","",IFERROR(VLOOKUP($D$5,\'02_Parametros\'!$A$11:$B$14,2,FALSE),0))'
 formula_import = '=IF($E{r}="","",$F{r}*$G{r}*(1-$H{r}))'
-formula_cost = '=IF($E{r}="","",IFERROR(VLOOKUP($E{r},\'03_Productos\'!$A$2:$N$81,9,FALSE),0))'
+formula_cost = '=IF($E{r}="","",IFERROR(VLOOKUP($E{r},\'03_Productos\'!$A$2:$K$81,9,FALSE),0))'
 formula_cost_total = '=IF($E{r}="","",$F{r}*$K{r})'
 formula_profit = '=IF($E{r}="","",$I{r}-$L{r})'
-formula_name = '=IF($X{cap}="","",$T{cap})'
-formula_size = '=IF($X{cap}="","",$U{cap})'
-formula_color = '=IF($X{cap}="","",$V{cap})'
+formula_name = '=IF($E{r}="","",IFERROR(VLOOKUP($E{r},\'03_Productos\'!$A$2:$K$81,2,FALSE),""))'
+formula_size = '=IF($E{r}="","",IFERROR(VLOOKUP($E{r},\'03_Productos\'!$A$2:$K$81,5,FALSE),""))'
+formula_color = '=IF($E{r}="","",IFERROR(VLOOKUP($E{r},\'03_Productos\'!$A$2:$K$81,7,FALSE),""))'
 for k in range(5):
     r = 9 + k
-    cap = 4 + k
-    sample = sample_captures[k] if k < len(sample_captures) else None
-    cached_id = sample[6] if sample else ""
-    cached_qty = sample[5] if sample else ""
-    cached_price = sample_lines[k][3] if sample else ""
-    cached_cost = sample_lines[k][4] if sample else ""
-    cached_import = sample[7] if sample else ""
+    sample = sample_lines[k] if k < 3 else None
+    cached_id = sample[0] if sample else ""
+    cached_qty = sample[1] if sample else ""
+    cached_price = sample[2] if sample else ""
+    cached_cost = sample[3] if sample else ""
+    cached_import = cached_qty * cached_price if sample else ""
+    prod = producto_por_id[cached_id] if sample else None
+    cached_name = prod["NombreProducto"] if prod else ""
+    cached_size = prod["Talla"] if prod else ""
+    cached_color = prod["Color"] if prod else ""
     ws.write_formula(f"A{r}", "=$B$2", None, 2201)
     ws.write_formula(f"B{r}", "=$B$3", F_DATE, excel_date(dt.date(2025, 12, 31)))
     ws.write_formula(f"C{r}", "=$C$5", None, "C000")
     ws.write_formula(f"D{r}", "=$C$4", None, "V01")
-    ws.write_formula(f"E{r}", formula_id.format(cap=cap), None, cached_id)
-    ws.write_formula(f"F{r}", formula_qty.format(cap=cap), F_INPUT, cached_qty)
+    if sample:
+        ws.write(f"E{r}", cached_id, F_INPUT)
+        ws.write_number(f"F{r}", cached_qty, F_INPUT)
+    else:
+        ws.write(f"E{r}", "", F_INPUT)
+        ws.write(f"F{r}", "", F_INPUT)
     ws.write_formula(f"G{r}", formula_price.format(r=r), F_CURRENCY, cached_price)
     ws.write_formula(f"H{r}", formula_discount.format(r=r), F_PERCENT, 0.0 if sample else "")
     ws.write_formula(f"I{r}", formula_import.format(r=r), F_CURRENCY, cached_import)
     ws.write_formula(f"J{r}", "=$C$6", None, "MP01")
     ws.write_formula(f"K{r}", formula_cost.format(r=r), F_CURRENCY, cached_cost)
-    ws.write_formula(f"L{r}", formula_cost_total.format(r=r), F_CURRENCY, round(cached_qty * cached_cost, 2) if sample else "")
-    ws.write_formula(f"M{r}", formula_profit.format(r=r), F_CURRENCY, round(cached_import - cached_qty * cached_cost, 2) if sample else "")
-    ws.write_formula(f"N{r}", formula_name.format(cap=cap), None, sample[2] if sample else "")
-    ws.write_formula(f"O{r}", formula_size.format(cap=cap), None, sample[3] if sample else "")
-    ws.write_formula(f"P{r}", formula_color.format(cap=cap), None, sample[4] if sample else "")
+    ws.write_formula(f"L{r}", formula_cost_total.format(r=r), F_CURRENCY, cached_qty * cached_cost if sample else "")
+    ws.write_formula(f"M{r}", formula_profit.format(r=r), F_CURRENCY, cached_import - cached_qty * cached_cost if sample else "")
+    ws.write_formula(f"N{r}", formula_name.format(r=r), None, cached_name)
+    ws.write_formula(f"O{r}", formula_size.format(r=r), None, cached_size)
+    ws.write_formula(f"P{r}", formula_color.format(r=r), None, cached_color)
 
 ws.write("A15", "Totales", F_TOTAL_LABEL)
 ws.write("H15", "Total", F_TOTAL_LABEL)
@@ -1021,13 +901,9 @@ ws.write_formula("N15", "=SUM(M9:M13)", F_TOTAL, 546.0)
 ws.data_validation("B4", {"validate": "list", "source": "=ListaVendedoresNombres"})
 ws.data_validation("B5", {"validate": "list", "source": "=ListaClientesNombres"})
 ws.data_validation("B6", {"validate": "list", "source": "=ListaMetodosNombres"})
-ws.data_validation("R4:R8", {"validate": "list", "source": "=ListaCategorias", "error_title": "Categoría no válida", "error_message": "Elige una categoría del catálogo."})
-ws.data_validation("S4:S8", {"validate": "list", "source": '=INDIRECT("Gen_"&SUBSTITUTE(SUBSTITUTE($R4," ","_"),"ñ","n"))'})
-ws.data_validation("T4:T8", {"validate": "list", "source": '=INDIRECT("Prod_"&SUBSTITUTE(SUBSTITUTE($R4," ","_"),"ñ","n")&"_"&SUBSTITUTE(SUBSTITUTE($S4," ","_"),"ñ","n"))'})
-ws.data_validation("U4:U8", {"validate": "list", "source": '=INDIRECT("Talla_"&SUBSTITUTE(SUBSTITUTE($T4," ","_"),"ñ","n"))'})
-ws.data_validation("V4:V8", {"validate": "list", "source": '=INDIRECT("Color_"&SUBSTITUTE(SUBSTITUTE($T4," ","_"),"ñ","n")&"_"&SUBSTITUTE(SUBSTITUTE($U4," ","_"),"ñ","n"))'})
-ws.data_validation("W4:W8", {"validate": "integer", "criteria": "between", "minimum": 1, "maximum": 10, "error_message": "Cantidad entre 1 y 10."})
-ws.merge_range("A18:Y18", "1) En R4:W8 elige categoría → género → producto → talla → color y cantidad. 2) El ID en X y las 5 líneas de A:P se calculan solos. 3) Pasa las líneas a 08_Ventas con Pegado especial → Valores.", F_NOTE)
+ws.data_validation("E9:E13", {"validate": "list", "source": "=ListaProductosIDs"})
+ws.data_validation("F9:F13", {"validate": "integer", "criteria": "between", "minimum": 0, "maximum": 10})
+ws.merge_range("A18:P18", "1) Captura producto y cantidad. 2) Presiona Cobrar ticket. 3) Actualiza el tablero.", F_NOTE)
 
 # ---------------------------------------------------------------------------
 # 11_Analisis
@@ -1353,7 +1229,7 @@ chart.set_title({"name": "Métodos de pago"})
 chart.set_size({"width": 460, "height": 300})
 ws.insert_chart("H26", chart)
 
-ws.merge_range("B42:M42", "Segmentaciones y actualización automática: se agregan al conectar las tablas dinámicas del modelo. Mientras tanto, recalcula con F9 o Ctrl+Alt+F9.", F_NOTE)
+ws.merge_range("B42:M42", "Segmentaciones y actualización automática: se agregan al conectar las tablas dinámicas del modelo. Mientras tanto, usa el botón Actualizar tablero de la caja.", F_NOTE)
 ws.set_landscape()
 ws.set_paper(9)
 ws.fit_to_pages(1, 1)
@@ -1369,14 +1245,14 @@ ws.set_column("C:C", 80)
 ws.write("B2", "Ayuda y preguntas frecuentes", F_TITLE)
 ws.merge_range("B3:C3", "Lo que más se pregunta en clase.", F_SUBTITLE)
 faq = [
-    ("¿Por qué no se mueve el tablero?", "Recalcula con F9 o Ctrl+Alt+F9. Si cambiaste datos, actualiza las tablas dinámicas en 12_Modelo."),
+    ("¿Por qué no se mueve el tablero?", "Presiona Actualizar tablero. Si cambiaste datos, Excel debe recalcular; también puedes usar Ctrl+Alt+F9."),
     ("¿Cómo muestro las hojas ocultas?", "Clic derecho en una pestaña > Mostrar > selecciona la hoja."),
-    ("¿Este libro usa macros?", "No. La caja funciona solo con tablas, listas dependientes y fórmulas; no hay botones ni VBA."),
-    ("¿Por qué BUSCARV devuelve #N/A?", "El ID no existe en el catálogo, hay espacios extra o el formato no coincide. Usa ESPACIOS y revisa IDCategoria, IDGenero y la llave de producto."),
-    ("¿Cómo agrego una venta?", "Ve a 10_Caja y captura en R4:W8 en orden: categoría, género, producto, talla, color y cantidad. El ID y las líneas se calculan solos."),
+    ("¿Cómo habilito las macros?", "Al abrir el archivo, presiona Habilitar contenido. Si no aparece, revisa Archivo > Información > Habilitar contenido."),
+    ("¿Por qué BUSCARV devuelve #N/A?", "El ID no existe en el catálogo, hay espacios extra o el formato no coincide. Usa ESPACIOS y revisa la llave."),
+    ("¿Cómo agrego una venta?", "Ve a 10_Caja, captura producto y cantidad, elige cliente/vendedor/método y presiona Cobrar ticket."),
     ("¿Cómo cambio el descuento?", "El descuento depende del tipo de cliente. Se configura en 02_Parametros."),
     ("¿Dónde están las tablas dinámicas?", "En 12_Modelo. En la versión final se pueden mover al dashboard."),
-    ("¿Puedo agregar más líneas a la caja?", "La caja tiene cinco líneas fijas. Pasa las líneas no vacías a 08_Ventas con Pegado especial → Valores."),
+    ("¿Puedo agregar más líneas a la caja?", "La caja tiene cinco líneas fijas para que la macro grabada funcione. Para más líneas se necesita VBA."),
 ]
 row = 5
 for q, a in faq:
@@ -1385,7 +1261,8 @@ for q, a in faq:
     row += 2
 ws.write("B22", "Atajos útiles", F_SECTION)
 shortcuts = [
-    ("F9", "Recalcular la hoja"),
+    ("Ctrl + Shift + N", "Nuevo ticket"),
+    ("Ctrl + Shift + C", "Cobrar ticket"),
     ("Ctrl + Alt + F9", "Recalcular todo"),
     ("Ctrl + T", "Crear tabla"),
     ("Alt + N + V", "Insertar tabla dinámica"),
@@ -1448,12 +1325,10 @@ ws.hide()
 # ---------------------------------------------------------------------------
 # Nombres definidos
 # ---------------------------------------------------------------------------
-workbook.define_name("ListaNombresProductos", f"='02_Parametros'!$F$2:$F${1 + len(nombres_unicos)}")
-workbook.define_name("ListaCategorias", "='02_Parametros'!$B$18:$B$23")
-workbook.define_name("ListaGeneros", "='02_Parametros'!$E$18:$E$22")
 workbook.define_name("ListaClientesNombres", "='04_Clientes'!$B$2:$B$62")
-workbook.define_name("ListaVendedoresNombres", "='05_Vendedores'!$B$2:$B$7")
 workbook.define_name("ListaMetodosNombres", "='06_MetodosPago'!$B$2:$B$4")
+workbook.define_name("ListaProductosIDs", "='03_Productos'!$A$2:$A$81")
+workbook.define_name("ListaVendedoresNombres", "='05_Vendedores'!$B$2:$B$7")
 
 workbook.close()
 print(OUT_XLSX)
